@@ -198,24 +198,24 @@ body.ro .zone{cursor:default}
 .tent .flag{position:absolute;left:33px;top:0;min-width:18px;height:13px;background:var(--pc);color:#fff;font-size:10px;font-weight:900;line-height:13px;padding:0 3px;border-radius:0 3px 3px 0;animation:flap 1.2s ease-in-out infinite alternate;transform-origin:0 50%}
 .tent .shadow{position:absolute;left:4px;right:4px;bottom:0;height:10px;border-radius:50%;background:rgba(0,0,0,.2)}
 .tent .nm{position:absolute;left:50%;top:78px;transform:translateX(-50%);white-space:nowrap;background:rgba(44,47,90,.88);color:#fff;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:999px}
-.tent .live{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);white-space:nowrap;background:var(--yel);color:var(--ink);font-size:12px;font-weight:900;padding:3px 10px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.25);animation:bob 1s ease-in-out infinite alternate}
+.tent .live{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);white-space:nowrap;background:var(--yel);color:var(--ink);font-size:13px;font-weight:900;width:24px;height:24px;line-height:24px;text-align:center;padding:0;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.25);animation:bob 1s ease-in-out infinite alternate}
 .tent .live::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--yel)}
 .world.dark .tent .body{background:#fff6c9;box-shadow:0 0 18px 6px rgba(255,214,90,.55)}
 .world.dark .tent .nm{background:#fff;color:var(--ink)}
-.tree{width:34px;height:46px;margin:-46px 0 0 -17px}
-.tree::before{content:'';position:absolute;left:14px;bottom:0;width:6px;height:14px;background:#7a5230;border-radius:2px}
-.tree::after{content:'';position:absolute;left:0;top:0;width:34px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd36a,#3f9a46 70%)}
+.tree{width:28px;height:38px;margin:-38px 0 0 -14px}
+.tree::before{content:'';position:absolute;left:11px;bottom:0;width:6px;height:14px;background:#7a5230;border-radius:2px}
+.tree::after{content:'';position:absolute;left:0;top:0;width:28px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd36a,#3f9a46 70%)}
 .ppl{width:10px;height:20px;margin:-20px 0 0 -5px}
 .ppl i{position:absolute;left:0;bottom:0;width:10px;height:20px;animation:walk .35s ease-in-out infinite alternate}
 .ppl i::before{content:'';position:absolute;left:2px;top:0;width:7px;height:7px;border-radius:50%;background:#f2c9a0}
 .ppl i::after{content:'';position:absolute;left:0;top:7px;width:10px;height:11px;border-radius:5px 5px 3px 3px;background:var(--pc)}
 .ppl.idle i{animation:none}
-.onb{width:76px;height:110px;margin:-104px 0 0 -38px;pointer-events:auto;cursor:pointer;border:0;background:none;padding:0}
+.onb{width:56px;height:80px;margin:-76px 0 0 -28px;pointer-events:auto;cursor:pointer;border:0;background:none;padding:0}
 .onb img{width:100%;height:auto;display:block;animation:hop .32s ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
 .onb.idle img{animation:none}
 .onb.flip img{transform:scaleX(-1)}
-.onb::after{content:'';position:absolute;left:14px;right:14px;bottom:-2px;height:12px;border-radius:50%;background:rgba(0,0,0,.25);z-index:-1}
-.onb .say{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);color:var(--ink);font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:12px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.onb::after{content:'';position:absolute;left:10px;right:10px;bottom:-2px;height:12px;border-radius:50%;background:rgba(0,0,0,.25);z-index:-1}
+.onb .say{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);color:var(--ink);font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:12px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .onb .say::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
 .fw{width:0;height:0}
 .fw i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--pc);box-shadow:0 0 8px 2px var(--pc);animation:burst 1.3s ease-out forwards;transform:rotate(var(--a)) translateX(0)}
@@ -228,6 +228,23 @@ body.ro .zone{cursor:default}
 @keyframes hopf{from{transform:scaleX(-1)}to{transform:scaleX(-1) translateY(-6px)}}
 @media (max-width:640px){.world{height:470px}.w-clock{font-size:16px;padding:4px 12px}.w-days button{padding:5px 8px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.tent .flag,.tent .live,.ppl i,.onb img{animation:none!important}}
+
+.world .ground{background:#a6d98a}
+#w-svg svg{display:block}
+.tree.pine::after{border-radius:0;width:24px;height:34px;left:2px;top:-2px;background:linear-gradient(#2f7d43,#3f9a46);clip-path:polygon(50% 0,92% 70%,62% 66%,100% 100%,0 100%,38% 66%,8% 70%)}
+.tent.stage{width:120px;height:92px;margin:-92px 0 0 -60px}
+.stage .deck{position:absolute;left:4px;right:4px;bottom:6px;height:18px;background:linear-gradient(#8c6d3d,#6e5430);border-radius:3px;box-shadow:inset 0 3px 0 #b08d55}
+.stage .scr{position:absolute;left:18px;right:18px;top:16px;bottom:24px;background:linear-gradient(135deg,#2c2f5a,#5a3d8f 60%,#d52f86);border:3px solid #1d1f3d;border-radius:3px}
+.stage .truss{position:absolute;left:6px;right:6px;top:8px;height:8px;background:repeating-linear-gradient(90deg,#9aa0b2 0 4px,#d7dae3 4px 8px);border-radius:2px}
+.stage .truss::before,.stage .truss::after{content:'';position:absolute;top:0;width:6px;height:70px;background:repeating-linear-gradient(#9aa0b2 0 4px,#d7dae3 4px 8px)}
+.stage .truss::before{left:0}.stage .truss::after{right:0}
+.stage .flag{left:58px;top:-6px}
+.stage .nm{top:94px}
+.stage .live{bottom:100px}
+.world.dark .stage .scr{box-shadow:0 0 24px 8px rgba(213,47,134,.6)}
+.tent .nm{font-size:11px;padding:0 7px;background:rgba(44,47,90,.78)}
+.world.far .tent .nm{display:none}
+.ppl{width:8px;height:16px;margin:-16px 0 0 -4px}.ppl i{width:8px;height:16px}.ppl i::before{width:6px;height:6px;left:1px}.ppl i::after{width:8px;height:9px;top:6px}
 .zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .zone{background:var(--st);border-radius:16px;padding:14px 16px}
 .zone h4{margin:0 0 2px;font-size:16px;font-weight:900;color:var(--ink);display:flex;gap:8px;align-items:center}
@@ -390,7 +407,7 @@ body.ro .chk,body.ro .pose{pointer-events:none}
       <div id="world-wrap">
         <div class="world" id="world" aria-label="온양온천역 축제장 미니 월드. 온북이와 관람객이 스팟 사이를 돌아다녀요.">
           <div class="slab" id="w-slab"></div>
-          <div class="ground" id="w-ground"><img id="w-img" src="mascot/map-world.webp" alt="" draggable="false"></div>
+          <div class="ground" id="w-ground"><div id="w-svg"></div><img id="w-img" src="mascot/map-world.webp" alt="" draggable="false"></div>
           <div id="w-items"></div>
           <div class="night" id="w-night"></div>
           <div class="w-top"><div class="w-days" id="w-days"></div><div class="w-clock" id="w-clock"></div></div>
@@ -826,20 +843,24 @@ function wGround(){const t=`translate(${W.tx}px,${W.ty}px) scale(${W.z}) scaleY(
 function wSize(h){W.h=h;['#w-ground','#w-slab'].forEach(q=>{const e=$(q);e.style.height=h+'px';e.style.marginTop=(-h/2)+'px'})}
 function worldBuild(){
   const m=curMap(),src=isDefSrc(m)?'mascot/map-world.webp':mapSrc(m),img=$('#w-img');
-  if(W.src!==src){W.src=src;img.onload=()=>{if(!isDefSrc(curMap())&&img.naturalWidth)wSize(Math.round(W.w*img.naturalHeight/img.naturalWidth));W.z0=0;W.tx=W.ty=0;wFit();W.z=W.z0*(W.vw<640?1.6:1);wDraw()};img.src=src;if(isDefSrc(m))wSize(821)}
+  if(W.src!==src){W.src=src;img.onload=()=>{if(!isDefSrc(curMap())&&img.naturalWidth)wSize(Math.round(W.w*img.naturalHeight/img.naturalWidth));W.z0=0;W.tx=W.ty=0;wFit();W.z=W.z0*(W.vw<640?1.6:1);wDraw()};if(isDefSrc(m)){img.hidden=true;img.removeAttribute('src');wSize(821);W.z0=0}else{img.hidden=false;img.src=src}}
   const fest=days();if(!fest.includes(W.day)){const t=today();if(fest.includes(t)){W.day=t;const n=new Date();W.t=Math.min(1380,Math.max(540,n.getHours()*60+n.getMinutes()))}else{W.day=fest[Math.min(1,fest.length-1)];W.t=840}}
   $('#w-days').innerHTML=fest.map(d=>`<button type="button" data-act="wday" data-d="${d}" aria-pressed="${d===W.day}">${esc(fd(d))}</button>`).join('');
   const sp=spotsOf(mapId),items=$('#w-items');
-  const sig=JSON.stringify(sp.map(x=>[x.id,x.name,x.no,x.color,x.x,x.y]))+W.h;
+  const sig=JSON.stringify(sp.map(x=>[x.id,x.name,x.no,x.color,x.x,x.y]))+W.h+W.src;
   if(sig!==W.sig){W.sig=sig;
     items.querySelectorAll('.tent,.tree').forEach(e=>e.remove());
     W.tents=sp.map((x,i)=>{const e=document.createElement('button');e.type='button';e.className='tent';e.dataset.act='wspot';e.dataset.id=x.id;e.style.setProperty('--pc',PCOL[x.color]||PAL[0]);
-      e.innerHTML=`<span class="shadow"></span><span class="pole"></span><span class="flag">${esc(x.no||i+1)}</span><span class="roof"></span><span class="body"></span><span class="nm">${esc(x.name)}</span>`;e.setAttribute('aria-label',x.name+' 스팟 정보');
+      const stg=/주무대|무대/.test(x.name);if(stg)e.classList.add('stage');
+      e.innerHTML=stg?`<span class="shadow"></span><span class="deck"></span><span class="scr"></span><span class="truss"></span><span class="flag">${esc(x.no||i+1)}</span><span class="nm">${esc(x.name)}</span>`:`<span class="shadow"></span><span class="pole"></span><span class="flag">${esc(x.no||i+1)}</span><span class="roof"></span><span class="body"></span><span class="nm">${esc(x.name)}</span>`;e.setAttribute('aria-label',x.name+' 스팟 정보');
       items.appendChild(e);const[px,py]=wPt(x);return{el:e,px,py,sp:x}});
-    W.trees=[];const add=(px,py)=>{const e=document.createElement('div');e.className='tree';e.style.transform='scale(0)';items.appendChild(e);W.trees.push({el:e,px,py})};
-    for(let x=30;x<W.w;x+=95){add(x,-38);add(x+40,W.h+52)}for(let y=40;y<W.h;y+=105){add(-40,y);add(W.w+40,y+50)}
+    W.G=isDefSrc(m);W.tents.forEach(o=>o.node=nearN(o.px,o.py));W.ppl.forEach(p=>{p.node=null;p.q=[];p.gx=null});if(W.onb){W.onb.node=null;W.onb.q=[];W.onb.gx=null}
+    $('#w-svg').innerHTML=W.G?groundSVG():'';
+    W.trees=[];const add=(px,py,k)=>{const e=document.createElement('div');e.className='tree'+(k?' '+k:'');e.style.transform='scale(0)';items.appendChild(e);W.trees.push({el:e,px,py})};
+    for(let x=40;x<W.w;x+=120){add(x,-36,'pine');add(x+60,W.h+48)}for(let y=60;y<W.h;y+=130){add(-38,y);add(W.w+38,y+60,'pine')}
+    if(W.G)W.treePts.forEach(([x,y],i)=>add(x,y,i%3===0?'pine':''));
   }
-  if(!W.ppl.length){for(let i=0;i<56;i++){const e=document.createElement('div');e.className='ppl';e.innerHTML='<i></i>';e.style.setProperty('--pc',PAL[i%PAL.length]);items.appendChild(e);W.ppl.push({el:e,px:rnd(100,W.w-100),py:rnd(100,W.h-100),gx:null,gy:null,spd:rnd(28,48),wait:rnd(0,4)})}
+  if(!W.ppl.length){for(let i=0;i<44;i++){const e=document.createElement('div');e.className='ppl';e.innerHTML='<i></i>';e.style.setProperty('--pc',PAL[i%PAL.length]);items.appendChild(e);{const n=GN[i%GN.length];W.ppl.push({el:e,px:n[0],py:n[1],gx:null,gy:null,spd:rnd(26,42),wait:rnd(0,4),j:rnd(-14,14)})}}
     const e=document.createElement('button');e.type='button';e.className='onb';e.dataset.act='wonb';e.setAttribute('aria-label','온북이');e.innerHTML='<img src="mascot/cheer.webp" alt=""><span class="say" hidden></span>';items.appendChild(e);
     W.onb={el:e,img:e.querySelector('img'),say:e.querySelector('.say'),px:W.w/2,py:W.h*.8,gx:null,gy:null,spd:70,wait:1,pose:'',sayT:0,heart:0}}
   wTime(true);
@@ -852,35 +873,74 @@ function wTime(force){
   const live=data.program.filter(x=>arOf(x)===area&&onNow(x,W.day,t));
   W.tents.forEach(o=>o.live=[]);live.forEach(x=>{let best=null,bs=0;W.tents.forEach(o=>{const v=mScore(o.sp,x);if(v>bs){bs=v;best=o}});if(best)best.live.push(x)});
   W.tents.forEach(o=>{const a=o.live;let l=o.el.querySelector('.live');
-    if(a.length){if(!l){l=document.createElement('span');l.className='live';o.el.prepend(l)}const t0=a[0].title.length>15?a[0].title.slice(0,14)+'…':a[0].title,tx='▶ '+t0+(a.length>1?' 외 '+(a.length-1):'');if(l.textContent!==tx)l.textContent=tx}else l?.remove()});
+    if(a.length){if(!l){l=document.createElement('span');l.className='live';l.textContent='♪';o.el.prepend(l)}l.title=a.map(x=>x.title).join(', ');o.el.setAttribute('aria-label',o.sp.name+' 스팟 정보, 진행 중: '+l.title)}else{l?.remove();o.el.setAttribute('aria-label',o.sp.name+' 스팟 정보')}});
   W.live=live;
   const key=W.day+t+live.map(x=>x.id).join();if(!force&&key===W.lk)return;W.lk=key;
   $('#w-tlab').textContent=live.length?'진행 중 '+live.length+'개':'쉬는 시간';
   $('#w-now').innerHTML=`<b>${esc(fd(W.day))} ${hm(t)} 진행 중</b>`+(live.length?live.map(x=>{const sp=W.tents.find(o=>o.live?.includes(x));return `<span>${esc(x.title)} <em>· ${esc(sp?sp.sp.name:venShort(x.venue))}</em></span>`}).join(''):'<em>이 시간에는 진행 중인 프로그램이 없어요.</em>');
   const dark=t>=1140?Math.min(.6,.25+(t-1140)/60*.35):t>=1050?(t-1050)/90*.25:t<570?.2:0;$('#w-night').style.opacity=dark;$('#world').classList.toggle('dark',t>=1140);
-  const hr=t/60,crowd=hr<10?10:hr<12?22:hr<14?30:hr<17?38:hr<19?44:hr<21.5?56:hr<22.5?30:12;
+  const hr=t/60,crowd=hr<10?8:hr<12?16:hr<14?22:hr<17?28:hr<19?34:hr<21.5?44:hr<22.5?22:8;
   W.ppl.forEach((p,i)=>{p.on=i<crowd;p.el.style.display=p.on?'':'none'});
 }
+
+const GN=[[160,405],[330,455],[520,505],[690,550],[800,575],[950,605],[1120,635],[1300,665],[300,580],[560,605],[740,632],[900,650],[715,300],[730,110],[260,118],[560,168],[900,215],[440,330],[830,470],[880,700],[150,250]];
+const GE=[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[3,10,2],[4,10,2],[8,9,0],[9,10,0],[10,11,0],[11,5,0],[1,8,0],[12,13,0],[13,15,0],[15,14,0],[13,16,0],[12,18,0],[18,4,0],[12,3,0],[17,15,0],[17,2,0],[10,19,0],[11,19,0],[14,20,0],[20,0,0]];
+function mul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function segD(px,py,[ax,ay],[bx,by]){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/l));return Math.hypot(px-ax-t*dx,py-ay-t*dy)}
+function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+const ST_P=[[0,598],[760,688],[760,772],[0,702]],PLZ=[[630,560],[870,585],[890,705],[640,690]],MKT=[[780,92],[892,104],[884,216],[772,204]],EVP=[[192,14],[332,30],[318,110],[180,94]],BRB=[[738,684],[1032,716],[1020,812],[726,790]];
+function groundSVG(){
+  const R=mul(66),Wd=W.w,Hd=W.h,P=a=>a.map(p=>p.join(',')).join(' ');
+  const avoid=(x,y,m)=>GE.some(([a,b,k])=>segD(x,y,GN[a],GN[b])<(k?34:20)+m)||[ST_P,PLZ,MKT,EVP,BRB].some(q=>inPoly(x,y,q))||W.tents.some(o=>Math.hypot(o.px-x,o.py-y)<55+m);
+  let h=`<svg viewBox="0 0 ${Wd} ${Hd}" width="${Wd}" height="${Hd}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><pattern id="gp" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#a6d98a"/><path d="M3 5h2M14 16h2M19 4h1M8 19h1" stroke="#97cf7b" stroke-width="2"/></pattern><pattern id="pv" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#efdcb8"/><path d="M0 8h16M8 0v8M0 16h0" stroke="#e2c99d" stroke-width="1"/></pattern></defs><rect width="${Wd}" height="${Hd}" fill="url(#gp)"/>`;
+  // 블록 건물
+  const bl=[];for(let i=0;i<260&&bl.length<34;i++){const w=rnd2(R,46,92),hh=rnd2(R,38,70),x=rnd2(R,20,Wd-110),y=rnd2(R,20,Hd-90);if([[x,y],[x+w,y],[x,y+hh],[x+w,y+hh],[x+w/2,y+hh/2]].some(([a,b])=>avoid(a,b,6)))continue;if(bl.some(q=>x<q[0]+q[2]+14&&x+w+14>q[0]&&y<q[1]+q[3]+14&&y+hh+14>q[1]))continue;bl.push([x,y,w,hh,['#eee6d8','#e3e9f1','#f1e1d6','#e6eedf','#f3ead0'][Math.floor(R()*5)]])}
+  h+=bl.map(([x,y,w,hh,c])=>`<rect x="${x+7}" y="${y+7}" width="${w}" height="${hh}" rx="4" fill="#7fae6a"/><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${c}" stroke="#c9bfae" stroke-width="2"/><rect x="${x+6}" y="${y+6}" width="${w-12}" height="${hh-12}" rx="2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>`).join('');
+  // 역사·철길
+  h+=`<polygon points="${P(ST_P)}" fill="#d8dbe3" stroke="#b9bdc9" stroke-width="3"/>`;
+  [[0,640,760,730,1400,812],[0,656,760,746,1400,828]].forEach(([a,b,c,d,e,f])=>{h+=`<polyline points="${a},${b} ${c},${d} ${e},${f}" fill="none" stroke="#7d8394" stroke-width="3"/>`});
+  h+=`<polyline points="0,648 760,738 1400,820" fill="none" stroke="#a7795a" stroke-width="16" stroke-dasharray="3 9" opacity=".7"/>`;
+  h+=`<polygon points="365,662 728,703 728,742 365,700" fill="#2c2f5a"/><polygon points="365,662 728,703 728,712 365,671" fill="#4a4f8a"/><text x="548" y="770" text-anchor="middle" font-size="30" font-weight="900" fill="#2c2f5a" transform="rotate(6.5 548 770)" font-family="Noto Sans KR,sans-serif">온양온천역</text>`;
+  // 도로
+  h+=GE.map(([a,b,k])=>`<line x1="${GN[a][0]}" y1="${GN[a][1]}" x2="${GN[b][0]}" y2="${GN[b][1]}" stroke="${k?'#d8bf92':'#aeb3bf'}" stroke-width="${k?62:34}" stroke-linecap="round"/>`).join('');
+  h+=`<polygon points="${P(PLZ)}" fill="url(#pv)" stroke="#d8bf92" stroke-width="6" stroke-linejoin="round"/>`;
+  h+=GE.map(([a,b,k])=>`<line x1="${GN[a][0]}" y1="${GN[a][1]}" x2="${GN[b][0]}" y2="${GN[b][1]}" stroke="${k?'url(#pv)':'#cdd1da'}" stroke-width="${k?54:26}" stroke-linecap="round"/>`).join('');
+  h+=GE.filter(e=>!e[2]).map(([a,b])=>`<line x1="${GN[a][0]}" y1="${GN[a][1]}" x2="${GN[b][0]}" y2="${GN[b][1]}" stroke="#fff" stroke-width="2" stroke-dasharray="10 10" opacity=".8"/>`).join('');
+  // 광장·시장
+  h+=`<polygon points="${P(EVP)}" fill="url(#pv)" stroke="#d8bf92" stroke-width="5"/><polygon points="${P(MKT)}" fill="#e9a77f" stroke="#c4805c" stroke-width="3"/><polygon points="${P(MKT.map(([x,y])=>[x+(x>830?-10:10),y+(y>150?-10:10)]))}" fill="#f2bd98"/><text x="832" y="242" text-anchor="middle" font-size="19" font-weight="900" fill="#8c4f33" font-family="Noto Sans KR,sans-serif">온양온천 전통시장</text>`;
+  h+=`<polygon points="${P(BRB)}" fill="url(#pv)" stroke="#d8bf92" stroke-width="5"/>`;
+  h+=`<text x="560" y="452" text-anchor="middle" font-size="26" font-weight="900" fill="#b58a52" letter-spacing="10" transform="rotate(15.5 560 452)" font-family="Noto Sans KR,sans-serif" opacity=".85">문화의거리</text>`;
+  // 꽃밭
+  for(let i=0;i<40;i++){const x=rnd2(R,20,Wd-20),y=rnd2(R,20,Hd-20);if(avoid(x,y,4))continue;h+=`<circle cx="${x}" cy="${y}" r="3.5" fill="${['#f7a8c8','#fff3a6','#ffffff'][i%3]}"/>`}
+  W.treePts=[];for(let i=0;i<500&&W.treePts.length<48;i++){const x=rnd2(R,10,Wd-10),y=rnd2(R,10,Hd-10);if(avoid(x,y,14)||bl.some(q=>x>q[0]-16&&x<q[0]+q[2]+16&&y>q[1]-10&&y<q[1]+q[3]+30))continue;if(W.treePts.some(([a,b])=>Math.hypot(a-x,b-y)<44))continue;if(inPoly(x,y,[[400,735],[700,765],[700,830],[400,800]])||inPoly(x,y,[[740,215],[930,215],[930,290],[740,290]])||inPoly(x,y,[[380,380],[740,480],[740,540],[380,440]]))continue;W.treePts.push([x,y])}
+  return h+'</svg>';
+}
+const rnd2=(R,a,b)=>a+R()*(b-a);
+function nearN(x,y){let b=0,bd=1e9;GN.forEach(([a,c],i)=>{const d=Math.hypot(a-x,c-y);if(d<bd){bd=d;b=i}});return b}
+function gPath(a,b){const adj=GN.map(()=>[]);GE.forEach(([x,y])=>{adj[x].push(y);adj[y].push(x)});const pr=new Array(GN.length).fill(-1),q=[a];pr[a]=a;while(q.length){const u=q.shift();if(u===b)break;adj[u].forEach(v=>{if(pr[v]<0){pr[v]=u;q.push(v)}})}if(pr[b]<0)return[a];const r=[b];while(r[0]!==a)r.unshift(pr[r[0]]);return r}
 function pickGoal(a,isOnb){
   const ts=W.tents;if(!ts.length){a.gx=rnd(80,W.w-80);a.gy=rnd(80,W.h-80);return}
   const wts=ts.map(o=>(o.live?.length?6:1)*(isOnb&&a.at===o?0:1)),sum=wts.reduce((x,y)=>x+y,0);let r=Math.random()*sum,o=ts[0];for(let i=0;i<ts.length;i++){r-=wts[i];if(r<=0){o=ts[i];break}}
-  a.to=o;const rr=isOnb?0:rnd(18,60),an=rnd(0,Math.PI*2);a.gx=o.px+Math.cos(an)*rr+(isOnb?(Math.random()<.5?-58:58):0);a.gy=o.py+Math.sin(an)*rr+(isOnb?30:24);
+  a.to=o;const rr=isOnb?0:rnd(18,50),an=rnd(0,Math.PI*2),fx=o.px+Math.cos(an)*rr+(isOnb?(Math.random()<.5?-58:58):0),fy=o.py+Math.abs(Math.sin(an))*rr+(isOnb?30:22);
+  if(W.G){if(a.node==null)a.node=nearN(a.px,a.py);const j=a.j??0;a.q=gPath(a.node,o.node).map(i=>[GN[i][0]+j,GN[i][1]+j*.6]);a.q.push([fx,fy]);a.node=o.node;const n=a.q.shift();a.gx=n[0];a.gy=n[1]}
+  else{a.q=[];a.gx=fx;a.gy=fy}
 }
 function stepAgent(a,dt,isOnb){
   if(a.gx==null){pickGoal(a,isOnb);return 0}
   const dx=a.gx-a.px,dy=a.gy-a.py,d=Math.hypot(dx,dy);
+  if(d<2&&a.q?.length){const n=a.q.shift();a.gx=n[0];a.gy=n[1];return 1}
   if(d<2){if(!a.arrived){a.arrived=true;a.at=a.to;a.wait=isOnb?rnd(3,6):rnd(1.5,7);if(isOnb)onbArrive()}a.wait-=dt;if(a.wait<=0){a.arrived=false;pickGoal(a,isOnb)}a.dx=a.dy=0;return 0}
   const k=Math.min(1,a.spd*dt/d);a.px+=dx*k;a.py+=dy*k;a.dx=dx;a.dy=dy;return 1;
 }
 const ONB_LINES=['축제 즐기고 계세요?','다시 이순신, 깨어나는 아산!','충효의 혼을 열다!','온양온천역으로 놀러 오세요!','오늘도 열일 중이에요','배고프다… 충효의 밥상 어디죠?'];
 function onbSay(t,sec){const o=W.onb;o.say.textContent=t;o.say.hidden=false;o.sayT=sec||3.5}
-function onbArrive(){const o=W.onb,tn=o.to;if(!tn)return;const l=tn.live?.[0];onbSay(l?`${tn.sp.name} 도착! 지금 ‘${l.title}’ 해요!`:progLines(tn.sp)[0]?`${tn.sp.name}! 여기선 ${progLines(tn.sp)[0]}`:`${tn.sp.name} 도착!`,4)}
+function onbArrive(){const o=W.onb,tn=o.to;if(!tn)return;const l=tn.live?.[0];onbSay(l?`${tn.sp.name}! 지금 ‘${l.title.length>12?l.title.slice(0,11)+'…':l.title}’ 해요`:progLines(tn.sp)[0]?`${tn.sp.name}! 여기선 ${progLines(tn.sp)[0]}`:`${tn.sp.name} 도착!`,4)}
 function onbPose(){const o=W.onb;let p='wave',flip=false;
   if(o.heart>0)p='heart';else if(o.dx||o.dy){const c=Math.cos(W.R),s=Math.sin(W.R),sx=o.dx*c-o.dy*s,sy=(o.dx*s+o.dy*c)*W.A;if(Math.abs(sx)>Math.abs(sy)*.8){p='side';flip=sx>0}else p=sy<0?'back':'cheer'}
   const key=p+flip;if(key===o.pose)return;o.pose=key;o.img.src='mascot/'+p+'.webp';o.el.classList.toggle('flip',flip);o.el.classList.toggle('idle',p==='wave'||p==='heart')}
 function place(o,sc,oy){const[x,y]=proj(o.px,o.py);o.el.style.transform=`translate(${x}px,${y+(oy||0)}px) scale(${sc})`;o.el.style.zIndex=Math.round(y)+1000}
 function wDraw(){
-  if(!W.z0)return;wGround();const sc=Math.max(.32,Math.min(1.5,W.z/W.z0*.9*Math.pow(Math.min(1,W.vw/900),.7)));
+  if(!W.z0)return;wGround();$('#world').classList.toggle('far',W.z/W.z0<.85||W.vw<640&&W.z/W.z0<2);const sc=Math.max(.32,Math.min(1.5,W.z/W.z0*.9*Math.pow(Math.min(1,W.vw/900),.7)));
   W.tents.forEach(o=>place(o,sc));W.trees.forEach(o=>place(o,sc*.9));W.ppl.forEach(o=>{if(o.on){place(o,sc);o.el.classList.toggle('idle',!(o.dx||o.dy))}});
   if(W.onb){onbPose();place(W.onb,sc)}
   W.fw.forEach(f=>place(f,sc,f.oy*sc));
