@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>이순신 축제 기획 도우미</title>
-<meta name="claude:search" content="지역 축제 하나를 준비하는 기획 담당자가 혼자 쓰는 업무 보드. 개막까지 남은 날짜, 분야별 할 일과 마감, 축제 기간 날짜별 프로그램 시간표, 예산 대비 집행액, 협력처 연락처, 회의 메모, 마스코트 활용 계획을 한곳에서 기록하고 관리한다. 짙은 청색 머리띠에 노란 마스코트가 말풍선으로 상황을 알려 주고, 그 아래 탭으로 나뉜 화면이며, 프로젝트 관리 도구나 행사 준비 체크리스트와 비슷하다.">
+<meta name="claude:search" content="지역 축제 하나를 준비하는 기획 담당자가 혼자 쓰는 업무 보드. 개막까지 남은 날짜, 분야별 할 일과 마감, 축제 기간 날짜별 프로그램 시간표, 예산 대비 집행액, 협력처 연락처, 회의 메모, 마스코트 활용 계획, 핵심 목표 지표를 한곳에서 기록하고 관리한다. 짙은 청색 머리띠에 노란 마스코트가 말풍선으로 상황을 알려 주고, 그 아래 탭으로 나뉜 화면이며, 프로젝트 관리 도구나 행사 준비 체크리스트와 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
@@ -142,6 +142,16 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
 .mrow{grid-template-columns:52px minmax(0,1fr) auto auto}
 .mrow img{width:52px;height:52px;object-fit:contain}
 .m0{background:var(--soft);color:var(--mute)}.m1{background:var(--blue2);color:#fff}.m2{background:var(--ok);color:#fff}
+.theme{margin-top:8px;font-size:17px;color:#ffe08a;font-weight:500}
+.mname{color:#fff;font-weight:700;font-size:14px;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.kpi{border-top:3px solid var(--ink);padding:10px 2px 14px;display:grid;gap:4px;align-content:start}
+.kpi.hit{border-color:var(--ok)}
+.kpi h3{font-family:inherit;font-size:16px;font-weight:700;margin:0;display:flex;justify-content:space-between;gap:8px}
+.kpi .tg{font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .tg small{font-size:15px;color:var(--mute);font-weight:500}
+.kpi .bs{color:var(--mute);font-size:14px}
+.kpi .ac{font-size:15px}.kpi .ac b{color:var(--red)}.kpi.hit .ac b{color:var(--ok)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;gap:12px;align-items:center;z-index:20;max-width:calc(100% - 32px)}
 #toast.on{display:flex}
 #toast button{background:transparent;border:0;color:var(--red);font-weight:700;cursor:pointer;min-height:36px}
@@ -156,11 +166,12 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
   <div class="wrap">
     <div class="t">
       <h1 id="h-name">제66회 아산 성웅 이순신 축제</h1>
+      <div class="theme" id="h-theme"></div>
       <div class="date" id="h-date">2027. 4. 30.(금) – 5. 3.(월)</div>
       <div class="note" id="h-note">저장된 내용을 불러오는 중…</div>
     </div>
     <div class="dday"><b id="h-dday">D-</b><span id="h-sub">개막까지</span></div>
-    <div class="mas"><div class="say" id="h-say">반가워요!</div><img id="h-mas" src="mascot/wave.webp" alt="손을 흔드는 축제 마스코트" width="462" height="640"></div>
+    <div class="mas"><div class="say" id="h-say">반가워요!</div><img id="h-mas" src="mascot/wave.webp" alt="손을 흔드는 축제 마스코트" width="462" height="640"><div class="mname" id="h-mname">온북이</div></div>
     <div class="stats">
       <div class="stat"><small>할 일 진행</small><strong id="s-task">0 / 0</strong><div class="bar"><i id="s-task-bar" style="width:0"></i></div></div>
       <div class="stat" id="s-over-box"><small>기한 지난 할 일</small><strong id="s-over">0건</strong><small id="s-over-sub">밀린 일 없음</small></div>
@@ -176,7 +187,7 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
 
 <nav class="tabs" aria-label="화면">
   <div class="wrap">
-    <a href="#home">한눈에</a><a href="#tasks">할 일</a><a href="#program">프로그램</a><a href="#budget">예산</a><a href="#contacts">연락처</a><a href="#mascot">마스코트</a><a href="#notes">회의 메모</a><a href="#setup">설정·백업</a>
+    <a href="#home">한눈에</a><a href="#goals">목표</a><a href="#tasks">할 일</a><a href="#program">프로그램</a><a href="#budget">예산</a><a href="#contacts">연락처</a><a href="#mascot">마스코트</a><a href="#notes">회의 메모</a><a href="#setup">설정·백업</a>
   </div>
 </nav>
 
@@ -188,6 +199,13 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
       <div class="panel"><h3>분야별 진행률</h3><div class="catbars" id="home-cats"></div></div>
       <div class="panel"><h3>축제 기간 프로그램</h3><div class="catbars" id="home-prog"></div></div>
     </div>
+  </section>
+
+  <section id="v-goals" hidden>
+    <h2>2027 핵심 목표</h2>
+    <p class="muted">발표평가 자료의 2027 목표와 2026 실적이에요. 축제가 끝나고 실적을 입력하면 달성률이 계산돼요.</p>
+    <div class="tool"><span style="flex:1"></span><button class="btn" data-act="add" data-c="kpi">목표 추가</button></div>
+    <div id="k-list"></div>
   </section>
 
   <section id="v-tasks" hidden>
@@ -213,7 +231,7 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
   <section id="v-budget" hidden>
     <h2>예산과 집행</h2>
     <div class="big">
-      <div><small>총 예산</small><strong id="b-plan">0원</strong></div>
+      <div><small>편성 예산</small><strong id="b-plan">0원</strong><small id="b-cap"></small></div>
       <div><small>집행액</small><strong id="b-spent">0원</strong></div>
       <div class="acc"><small>잔액</small><strong id="b-left">0원</strong></div>
       <div><small>집행률</small><strong id="b-rate">0%</strong></div>
@@ -233,7 +251,7 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
   </section>
 
   <section id="v-mascot" hidden>
-    <h2>마스코트 포즈</h2>
+    <h2 id="m-title">마스코트 포즈</h2>
     <p class="muted">포즈마다 어울리는 쓰임을 적어 뒀어요. 카드를 누르면 그 포즈로 활용 계획을 바로 추가할 수 있어요.</p>
     <div class="mk" id="poses"></div>
     <h2>마스코트 활용 계획</h2>
@@ -253,6 +271,11 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
         <h2>축제 정보</h2>
         <form id="cfg-form" class="fields">
           <label class="full" for="cfg-name">축제 이름<input id="cfg-name" name="name" required></label>
+          <label class="full" for="cfg-theme">주제<input id="cfg-theme" name="theme"></label>
+          <label for="cfg-pre1">사전행사 시작<input id="cfg-pre1" type="date"></label>
+          <label for="cfg-pre2">사전행사 끝<input id="cfg-pre2" type="date"></label>
+          <label for="cfg-cap">총 사업비(원)<input id="cfg-cap" type="number" inputmode="numeric" min="0"></label>
+          <label for="cfg-mas">마스코트 이름<input id="cfg-mas"></label>
           <label for="cfg-start">개막일<input id="cfg-start" name="start" type="date" required></label>
           <label for="cfg-end">폐막일<input id="cfg-end" name="end" type="date" required></label>
           <div class="acts full" style="grid-column:1/-1"><button class="btn">저장</button></div>
@@ -280,6 +303,7 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
   </section>
 </main>
 
+<datalist id="venues"><option value="온양온천역 주무대"><option value="온양온천역"><option value="현충사"><option value="현충사 고택"><option value="곡교천"><option value="곡교천 은행나무길"><option value="온양온천 전통시장"><option value="원도심 일원"></datalist>
 <dialog id="dlg"><form id="frm" class="dlg" method="dialog"></form></dialog>
 <div id="toast" role="status"><span id="toast-msg"></span><button id="toast-undo" type="button" hidden>되돌리기</button></div>
 
@@ -287,11 +311,12 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=['총괄','프로그램','홍보','안전','시설·부스','의전','운영인력','예산·계약'];
+const CATS=['총괄','프로그램','홍보','안전','수용태세','친환경','글로벌','시설·부스','의전','운영인력','예산·계약'];
 const BCATS=['행사운영','공연·출연료','무대·시설','홍보','안전·의료','체험·부스','인건비·자원봉사','기타'];
 const ST={todo:'예정',doing:'진행 중',done:'완료'};
 const PST=['미정','조율중','확정'];
-const COLLS=['tasks','program','budget','contacts','notes','mascot'];
+const COLLS=['tasks','program','budget','contacts','notes','mascot','kpi'];
+const SLOTS=['','오전','오후','저녁','야간','종일'];
 const MK=['굿즈','포토존','인형탈·조형물','SNS·온라인','홍보물','현장 안내','기타'];
 const MST=['아이디어','진행 중','완료'];
 const POSES=[
@@ -307,11 +332,11 @@ const POSES=[
  {k:'turnaround',n:'앉은 자세 4면도',u:'좌상·인형 굿즈·조형물 제작 업체에 전달할 기준 이미지',w:1}];
 const PN=Object.fromEntries(POSES.map(p=>[p.k,p.n]));
 const MTPL=[[-50,'굿즈','굿즈 제작 발주 (스티커·뱃지·키링)','face'],[-45,'홍보물','포스터·현수막 메인 비주얼에 마스코트 반영','wave'],[-40,'인형탈·조형물','인형탈 제작·대여 및 연기자 섭외','front'],[-30,'SNS·온라인','D-30 카운트다운 카드뉴스 연재 시작','cheer'],[-25,'현장 안내','안내 사인물·방향 표지에 마스코트 적용','sit-wave'],[-21,'SNS·온라인','마스코트 포즈 따라 하기 인증샷 이벤트','cheer'],[-20,'포토존','행사장 입구 대형 마스코트 포토존 설치 준비','wave'],[-15,'굿즈','스탬프 투어 완주 기념품 (마스코트 스티커)','face'],[-10,'기타','자원봉사자 명찰·티셔츠 마스코트 디자인','face'],[0,'인형탈·조형물','개막식·거리 행렬 인형탈 등장 및 하루 2회 포토타임','wave'],['end1','SNS·온라인','폐막 감사 인사 카드 (하트 포즈)','heart'],['end3','SNS·온라인','관람객 만족도 조사 참여 독려 게시물','heart'],['end1','포토존','"다음에 또 만나요" 출구 포토존','back-peace']];
-const DEF={name:'제66회 아산 성웅 이순신 축제',start:'2027-04-30',end:'2027-05-03'};
+const DEF={name:'제66회 아산 성웅 이순신 축제',theme:'다시 이순신, 깨어나는 아산 : 충효의 혼을 열다',start:'2027-04-30',end:'2027-05-03',preStart:'2027-04-25',preEnd:'2027-04-29',cap:2300000000,mascot:'온북이'};
 const LS='fest-planner-v1';
 const WD='일월화수목금토';
 let cfg={...DEF};
-const data={tasks:[],program:[],budget:[],contacts:[],notes:[],mascot:[]};
+const data={tasks:[],program:[],budget:[],contacts:[],notes:[],mascot:[],kpi:[]};
 let db=null,mode='loading',progDay=null,lastDel=null,toastT=null,editing=null;
 
 const pad=n=>String(n).padStart(2,'0');
@@ -320,9 +345,11 @@ const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m|
 const today=()=>ymd(new Date());
 const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const addD=(s,n)=>{const d=pd(s);return ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))};
-const fd=s=>{if(!s)return'';const d=pd(s);return(d.getMonth()+1)+'.'+d.getDate()+'('+WD[d.getDay()]+')'};
+const fd=s=>{if(!s)return'';if(s==='tbd')return'날짜 미정';const d=pd(s);return(d.getMonth()+1)+'.'+d.getDate()+'('+WD[d.getDay()]+')'};
 const fdl=s=>{const d=pd(s);return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.('+WD[d.getDay()]+')'};
 const won=n=>(Number(n)||0).toLocaleString('ko-KR')+'원';
+const nf=v=>(+v).toLocaleString('ko-KR',{maximumFractionDigits:1});
+const eok=n=>(+n>=1e8?nf(+n/1e8)+'억 원':won(n));
 const pct=(a,b)=>b>0?Math.round(a/b*100):0;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const days=()=>{const r=[];let s=cfg.start;for(let i=0;i<14&&s<=cfg.end;i++){r.push(s);s=addD(s,1)}return r.length?r:[cfg.start]};
@@ -330,13 +357,14 @@ const has=(x,q)=>!q||Object.values(x).some(v=>String(v??'').toLowerCase().includ
 
 const F={
   tasks:[{k:'title',l:'할 일',t:'text',req:1,full:1},{k:'cat',l:'분야',t:'sel',o:CATS},{k:'status',l:'상태',t:'sel',o:Object.keys(ST),lab:x=>ST[x]},{k:'owner',l:'담당',t:'text'},{k:'due',l:'마감일',t:'date'},{k:'memo',l:'메모',t:'area'}],
-  program:[{k:'title',l:'프로그램명',t:'text',req:1,full:1},{k:'day',l:'날짜',t:'sel',o:()=>days(),lab:fd},{k:'state',l:'상태',t:'sel',o:PST},{k:'start',l:'시작',t:'time'},{k:'end',l:'종료',t:'time'},{k:'venue',l:'장소',t:'text'},{k:'owner',l:'담당·출연',t:'text'},{k:'memo',l:'메모',t:'area'}],
+  program:[{k:'title',l:'프로그램명',t:'text',req:1,full:1},{k:'day',l:'날짜',t:'sel',o:()=>[...days(),'tbd'],lab:fd},{k:'state',l:'상태',t:'sel',o:PST},{k:'slot',l:'시간대',t:'sel',o:SLOTS,lab:x=>x||'선택 안 함'},{k:'venue',l:'장소',t:'text',list:'venues'},{k:'start',l:'시작',t:'time'},{k:'end',l:'종료',t:'time'},{k:'owner',l:'담당·출연',t:'text'},{k:'memo',l:'메모',t:'area'}],
   budget:[{k:'item',l:'세부 내역',t:'text',req:1,full:1},{k:'cat',l:'구분',t:'sel',o:BCATS},{k:'vendor',l:'업체·지급처',t:'text'},{k:'plan',l:'예산(원)',t:'num'},{k:'spent',l:'집행액(원)',t:'num'},{k:'memo',l:'메모',t:'area'}],
   contacts:[{k:'name',l:'이름',t:'text',req:1},{k:'role',l:'직책·역할',t:'text'},{k:'org',l:'소속',t:'text',full:1},{k:'phone',l:'전화',t:'tel'},{k:'email',l:'이메일',t:'email'},{k:'memo',l:'메모',t:'area'}],
   mascot:[{k:'title',l:'활용 항목',t:'text',req:1,full:1},{k:'kind',l:'구분',t:'sel',o:MK},{k:'pose',l:'사용 포즈',t:'sel',o:POSES.map(p=>p.k),lab:k=>PN[k]||k},{k:'date',l:'일정',t:'date'},{k:'state',l:'상태',t:'sel',o:MST},{k:'qty',l:'수량·규격',t:'text'},{k:'cost',l:'예산(원)',t:'num'},{k:'owner',l:'담당·업체',t:'text'},{k:'memo',l:'메모',t:'area'}],
+  kpi:[{k:'name',l:'지표',t:'text',req:1,full:1},{k:'unit',l:'단위',t:'text'},{k:'dir',l:'방향',t:'sel',o:['up','down'],lab:x=>x==='down'?'낮을수록 좋음':'높을수록 좋음'},{k:'base',l:'2026 실적',t:'dec'},{k:'target',l:'2027 목표',t:'dec'},{k:'actual',l:'2027 실적',t:'dec'},{k:'order',l:'정렬 순서',t:'num'},{k:'memo',l:'메모·출처',t:'area'}],
   notes:[{k:'title',l:'제목',t:'text',req:1},{k:'date',l:'날짜',t:'date'},{k:'body',l:'내용',t:'area'}]
 };
-const NAME={tasks:'할 일',program:'프로그램',budget:'예산 항목',contacts:'연락처',notes:'메모',mascot:'활용 계획'};
+const NAME={tasks:'할 일',program:'프로그램',budget:'예산 항목',contacts:'연락처',notes:'메모',mascot:'활용 계획',kpi:'목표'};
 
 const TPL=[[-135,'총괄','기본계획(안) 수립 및 결재'],[-125,'총괄','추진위원회·자문회의 개최'],[-115,'예산·계약','세부 예산 편성 및 집행계획 수립'],[-105,'예산·계약','운영 대행 제안요청서(RFP) 작성'],[-95,'예산·계약','운영 대행사 입찰 공고'],[-90,'프로그램','주제·콘셉트 및 프로그램 구성안 확정'],[-80,'예산·계약','제안서 평가 및 계약 체결'],[-75,'프로그램','축하공연 출연진 섭외'],[-65,'프로그램','거리 행렬(퍼레이드) 참가단체 섭외'],[-60,'프로그램','체험·전시 부스 운영자 모집 공고'],[-60,'시설·부스','행사장 배치도(안) 작성'],[-60,'홍보','포스터·리플릿 등 홍보물 디자인 확정'],[-45,'홍보','보도자료 1차 배포'],[-45,'운영인력','자원봉사자 모집'],[-40,'안전','교통·주차 대책 협의 (경찰서·시청)'],[-35,'안전','안전관리계획 수립·제출 (제출 기한 확인)'],[-30,'안전','의료·소방 지원 요청'],[-30,'의전','내빈 명단 정리 및 초청장 발송'],[-30,'홍보','SNS·온라인 집중 홍보 시작'],[-20,'홍보','현수막·가로등 배너 게첨'],[-20,'안전','행사 배상책임보험 가입'],[-14,'프로그램','프로그램별 큐시트 확정'],[-10,'운영인력','자원봉사자·운영요원 사전 교육'],[-7,'의전','개막식 의전 시나리오 확정'],[-3,'시설·부스','무대·음향·조명 설치'],[-2,'시설·부스','부스·편의시설 설치'],[-1,'프로그램','개막식 리허설'],[-1,'안전','현장 합동 안전점검'],[0,'총괄','종합상황실 운영 개시'],['end1','시설·부스','행사장 철거 및 원상복구'],['end10','총괄','관람객 만족도 조사 결과 정리'],['end30','예산·계약','정산 및 결과보고서 작성']];
 
@@ -400,8 +428,8 @@ const emptyBox=(msg,c,label)=>`<div class="empty"><img src="mascot/sit-wave.webp
 
 function renderHero(){
   const t=today(),n=diff(t,cfg.start);
-  $('#h-name').textContent=cfg.name;
-  $('#h-date').textContent=fdl(cfg.start)+' – '+fdl(cfg.end).replace(/^\d+\. /,'');
+  $('#h-name').textContent=cfg.name;$('#h-theme').textContent=cfg.theme||'';$('#h-mname').textContent=cfg.mascot||'';$('#m-title').textContent=(cfg.mascot||'마스코트')+' 포즈';
+  $('#h-date').textContent=fdl(cfg.start)+' – '+fdl(cfg.end).replace(/^\d+\. /,'')+(cfg.preStart&&cfg.preEnd?' · 사전행사 '+fd(cfg.preStart)+'–'+fd(cfg.preEnd):'');
   let big,sub;
   if(n>0){big='D-'+n;sub='개막까지 '+n+'일'}
   else if(t<=cfg.end){big=n===0?'D-DAY':(1-n)+'일차';sub=n===0?'오늘 개막':'축제 진행 중'}
@@ -424,7 +452,7 @@ function renderHero(){
   else if(dueT)say='오늘 마감 '+dueT+'건이에요';
   else if(wk)say='이번 주 마감 '+wk+'건, 힘내요!';
   else say='개막까지 '+n+'일, 순조로워요!';
-  $('#h-say').textContent=say;
+  $('#h-say').textContent=say;$('#h-mas').alt=(cfg.mascot||'마스코트')+' 마스코트';
   const img=$('#h-mas'),src='mascot/'+pose+'.webp';if(img.getAttribute('src')!==src){img.setAttribute('src',src);img.removeAttribute('width');img.removeAttribute('height')}
   const P=data.budget.reduce((s,x)=>s+(+x.plan||0),0),S=data.budget.reduce((s,x)=>s+(+x.spent||0),0);
   $('#s-bud').textContent=pct(S,P)+'%';
@@ -454,17 +482,18 @@ function renderTasks(){
 }
 
 function renderProgram(){
-  const ds=days();if(!ds.includes(progDay))progDay=ds[0];
-  $('#days').innerHTML=ds.map((d,i)=>{const n=data.program.filter(x=>x.day===d).length;return `<button type="button" data-act="day" data-d="${d}" aria-pressed="${d===progDay}">${i+1}일차 · ${esc(fd(d))}<small>${n}개 프로그램</small></button>`}).join('');
-  const a=data.program.filter(x=>x.day===progDay).sort((x,y)=>(x.start||'99').localeCompare(y.start||'99'));
+  const ds=[...days(),'tbd'];if(!ds.includes(progDay))progDay=ds[0];
+  const sk=x=>x.start||['06:00','06:00','12:00','17:00','20:00','05:00'][SLOTS.indexOf(x.slot)]||'99';
+  $('#days').innerHTML=ds.map((d,i)=>{const n=data.program.filter(x=>x.day===d).length;return `<button type="button" data-act="day" data-d="${d}" aria-pressed="${d===progDay}">${d==='tbd'?'날짜 미정':(i+1)+'일차 · '+esc(fd(d))}<small>${n}개 프로그램</small></button>`}).join('');
+  const a=data.program.filter(x=>x.day===progDay).sort((x,y)=>sk(x).localeCompare(sk(y))||String(x.title).localeCompare(String(y.title)));
   const cnt=PST.map(s=>s+' '+a.filter(x=>x.state===s).length).join(' · ');
   $('#prog-sum').textContent=a.length?cnt:'';
-  $('#prog-list').innerHTML=a.length?a.map(x=>`<li class="row prow"><span class="time">${esc(x.start||'시간 미정')}${x.end?'–'+esc(x.end):''}</span><div><b>${esc(x.title)}</b><small>${[x.venue,x.owner].filter(Boolean).map(esc).join(' · ')}</small></div><span class="badge b-${esc(x.state||'미정')}">${esc(x.state||'미정')}</span><button class="ed" data-act="edit" data-c="program" data-id="${esc(x.id)}">수정</button></li>`).join(''):`<li>${emptyBox(esc(fd(progDay))+'에 등록된 프로그램이 없어요.','program','프로그램 추가')}</li>`;
+  $('#prog-list').innerHTML=a.length?a.map(x=>`<li class="row prow"><span class="time">${x.start?esc(x.start)+(x.end?'–'+esc(x.end):''):esc(x.slot||'시간 미정')}</span><div><b>${esc(x.title)}</b><small>${[x.venue,x.owner].filter(Boolean).map(esc).join(' · ')}${x.memo?'<br>'+esc(x.memo):''}</small></div><span class="badge b-${esc(x.state||'미정')}">${esc(x.state||'미정')}</span><button class="ed" data-act="edit" data-c="program" data-id="${esc(x.id)}">수정</button></li>`).join(''):`<li>${emptyBox(esc(fd(progDay))+'에 등록된 프로그램이 없어요.','program','프로그램 추가')}</li>`;
 }
 
 function renderBudget(){
   const B=data.budget,P=B.reduce((s,x)=>s+(+x.plan||0),0),S=B.reduce((s,x)=>s+(+x.spent||0),0);
-  $('#b-plan').textContent=won(P);$('#b-spent').textContent=won(S);$('#b-left').textContent=won(P-S);$('#b-rate').textContent=pct(S,P)+'%';
+  $('#b-plan').textContent=won(P);$('#b-cap').textContent=+cfg.cap?'총 사업비 '+eok(cfg.cap)+'의 '+pct(P,+cfg.cap)+'%':'';$('#b-spent').textContent=won(S);$('#b-left').textContent=won(P-S);$('#b-rate').textContent=pct(S,P)+'%';
   const cs=BCATS.map(c=>{const a=B.filter(x=>x.cat===c);return{c,p:a.reduce((s,x)=>s+(+x.plan||0),0),s:a.reduce((s,x)=>s+(+x.spent||0),0),n:a.length}}).filter(x=>x.n);
   $('#b-cats').innerHTML=cs.length?cs.map(x=>`<div class="cb"><span>${esc(x.c)}</span><div class="bar${x.s>x.p?' over':''}"><i style="width:${Math.min(100,pct(x.s,x.p))}%"></i></div><span>${pct(x.s,x.p)}%</span></div>`).join(''):'<p class="muted">예산 항목을 넣으면 구분별 집행률이 보여요.</p>';
   const q=$('#q-b').value.trim().toLowerCase();
@@ -500,16 +529,29 @@ function renderMascot(){
   $('#m-list').innerHTML=`<p class="muted">${a.length}건 · 예산 합계 ${won(tot)} · 완료 ${a.filter(x=>x.state==='완료').length}건</p><ul class="list">${a.map(x=>`<li class="row mrow"><img src="mascot/${POSES.some(p=>p.k===x.pose)?x.pose:'face'}.webp" alt=""><div><b>${esc(x.title)}</b><small><span class="tag">${esc(x.kind)}</span>${x.date?' · '+esc(fd(x.date)):''}${x.qty?' · '+esc(x.qty):''}${+x.cost?' · '+won(x.cost):''}${x.owner?' · '+esc(x.owner):''}</small></div><span class="badge m${Math.max(0,MST.indexOf(x.state))}">${esc(x.state||'아이디어')}</span><button class="ed" data-act="edit" data-c="mascot" data-id="${esc(x.id)}">수정</button></li>`).join('')}</ul>`;
 }
 
+function renderKpi(){
+  const a=[...data.kpi].sort((x,y)=>(+x.order||0)-(+y.order||0));
+  if(!a.length){$('#k-list').innerHTML=emptyBox('방문객, 소비지출, 숙박률처럼 이번 축제에서 달성할 목표를 적어 두세요.','kpi','목표 추가');return}
+  $('#k-list').innerHTML=`<div class="kpis">${a.map(x=>{
+    const u=esc(x.unit||''),has=x.actual!==''&&x.actual!=null,t=+x.target,v=+x.actual,down=x.dir==='down';
+    const r=has&&t?(down?(v?t/v:1):v/t):0,hit=has&&(down?v<=t:v>=t);
+    return `<div class="kpi${hit?' hit':''}"><h3><span>${esc(x.name)}</span><button class="ed" data-act="edit" data-c="kpi" data-id="${esc(x.id)}">수정</button></h3>
+    <div class="tg">${x.target===''?'-':nf(x.target)}<small> ${u} 목표</small></div>
+    <div class="bs">’26 ${x.base===''||x.base==null?'-':nf(x.base)+u}${down?' · 낮을수록 좋음':''}</div>
+    ${has?`<div class="ac">’27 실적 <b>${nf(v)}${u}</b> · 달성 ${Math.round(r*100)}%</div><div class="bar${hit?'':' over'}"><i style="width:${Math.min(100,Math.round(r*100))}%"></i></div>`:'<div class="ac muted">실적 입력 전</div>'}
+    ${x.memo?`<small class="muted">${esc(x.memo)}</small>`:''}</div>`}).join('')}</div>`;
+}
+
 function renderSetup(){
   const f=$('#cfg-form');
-  if(!f.contains(document.activeElement)){$('#cfg-name').value=cfg.name;$('#cfg-start').value=cfg.start;$('#cfg-end').value=cfg.end}
+  if(!f.contains(document.activeElement)){$('#cfg-name').value=cfg.name;$('#cfg-start').value=cfg.start;$('#cfg-end').value=cfg.end;$('#cfg-theme').value=cfg.theme||'';$('#cfg-pre1').value=cfg.preStart||'';$('#cfg-pre2').value=cfg.preEnd||'';$('#cfg-cap').value=cfg.cap||'';$('#cfg-mas').value=cfg.mascot||''}
   document.querySelectorAll('[data-act=tpl]').forEach(b=>b.disabled=!ready());
 }
 
-function render(){renderHero();renderHome();renderTasks();renderProgram();renderBudget();renderContacts();renderNotes();renderMascot();renderSetup()}
+function render(){renderHero();renderHome();renderTasks();renderProgram();renderBudget();renderContacts();renderNotes();renderMascot();renderKpi();renderSetup()}
 
 /* ---------- routing ---------- */
-const VIEWS=['home','tasks','program','budget','contacts','mascot','notes','setup'];
+const VIEWS=['home','goals','tasks','program','budget','contacts','mascot','notes','setup'];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
@@ -521,13 +563,13 @@ addEventListener('hashchange',()=>{route();const n=$('nav.tabs');if(n.getBoundin
 const dlg=$('#dlg'),frm=$('#frm');
 function openForm(c,id,pre){
   const it=id?data[c].find(x=>x.id===id):null;
-  const v=it?{...it}:c==='program'?{day:progDay,state:'미정'}:c==='notes'?{date:today()}:c==='tasks'?{status:'todo',cat:$('#f-cat').value||CATS[0]}:c==='mascot'?{state:'아이디어',kind:$('#f-mk').value||MK[0],pose:'wave',...(pre||{})}:{};
+  const v=it?{...it}:c==='program'?{day:progDay,state:'미정'}:c==='notes'?{date:today()}:c==='tasks'?{status:'todo',cat:$('#f-cat').value||CATS[0]}:c==='kpi'?{dir:'up',order:data.kpi.length+1}:c==='mascot'?{state:'아이디어',kind:$('#f-mk').value||MK[0],pose:'wave',...(pre||{})}:{};
   editing={c,id:it?.id||null};
   frm.innerHTML=`<h3>${NAME[c]} ${it?'수정':'추가'}</h3>`+F[c].map(f=>{
     const val=v[f.k]??'',fid='f-'+c+'-'+f.k;let inp;
     if(f.t==='sel'){const o=typeof f.o==='function'?f.o():f.o;if(val&&!o.includes(val))o.unshift(val);inp=`<select id="${fid}" name="${f.k}">${o.map(x=>`<option value="${esc(x)}"${x===val?' selected':''}>${esc(f.lab?f.lab(x):x)}</option>`).join('')}</select>`}
     else if(f.t==='area')inp=`<textarea id="${fid}" name="${f.k}" rows="4">${esc(val)}</textarea>`;
-    else inp=`<input id="${fid}" name="${f.k}" type="${f.t==='num'?'number':f.t}"${f.t==='num'?' inputmode="numeric" min="0" step="1"':''} value="${esc(val)}"${f.req?' required':''}>`;
+    else inp=`<input id="${fid}" name="${f.k}" type="${f.t==='num'||f.t==='dec'?'number':f.t}"${f.t==='num'?' inputmode="numeric" min="0" step="1"':''}${f.t==='dec'?' inputmode="decimal" step="any"':''}${f.list?' list="'+f.list+'"':''} value="${esc(val)}"${f.req?' required':''}>`;
     return `<label class="${f.full||f.t==='area'?'full':''}" for="${fid}">${f.l}${inp}</label>`;
   }).join('')+`<div class="acts">${it?'<button type="button" class="btn ghost" data-act="del">삭제</button>':'<span></span>'}<div><button type="button" class="btn ghost" data-act="close">취소</button><button class="btn" value="ok">저장</button></div></div>`;
   dlg.showModal();
@@ -537,7 +579,7 @@ frm.addEventListener('submit',e=>{
   e.preventDefault();if(!editing)return;
   const{c,id}=editing,fd2=new FormData(frm),old=id?data[c].find(x=>x.id===id):{};
   const it={...old,id:id||uid()};
-  F[c].forEach(f=>{let v=fd2.get(f.k)??'';if(f.t==='num')v=Math.max(0,Math.round(Number(String(v).replace(/,/g,''))||0));else v=String(v).trim();it[f.k]=v});
+  F[c].forEach(f=>{let v=fd2.get(f.k)??'';if(f.t==='num')v=Math.max(0,Math.round(Number(String(v).replace(/,/g,''))||0));else if(f.t==='dec'){v=String(v).trim();v=v===''||isNaN(+v)?'':+v}else v=String(v).trim();it[f.k]=v});
   dlg.close();editing=null;save(c,it);
 });
 dlg.addEventListener('close',()=>{editing=null});
@@ -554,7 +596,7 @@ const tsv=rows=>rows.map(r=>r.map(v=>String(v??'').replace(/[\t\r\n]+/g,' ')).jo
 function exportText(k){
   if(k==='json')return JSON.stringify({app:'fest-planner',v:1,cfg,data},null,1);
   if(k==='tasks')return tsv([['분야','할 일','담당','마감일','상태','메모'],...[...data.tasks].sort(byDue).map(x=>[x.cat,x.title,x.owner,x.due,ST[x.status]||x.status,x.memo])]);
-  if(k==='program')return tsv([['날짜','시작','종료','프로그램','장소','담당·출연','상태','메모'],...[...data.program].sort((a,b)=>(a.day+(a.start||'')).localeCompare(b.day+(b.start||''))).map(x=>[x.day,x.start,x.end,x.title,x.venue,x.owner,x.state,x.memo])]);
+  if(k==='program')return tsv([['날짜','시간대','시작','종료','프로그램','장소','담당·출연','상태','메모'],...[...data.program].sort((a,b)=>(a.day+(a.start||'')).localeCompare(b.day+(b.start||''))).map(x=>[x.day==='tbd'?'미정':x.day,x.slot,x.start,x.end,x.title,x.venue,x.owner,x.state,x.memo])]);
   if(k==='mascot')return tsv([['구분','활용 항목','포즈','일정','수량·규격','예산','담당·업체','상태','메모'],...data.mascot.map(x=>[x.kind,x.title,PN[x.pose]||x.pose,x.date,x.qty,+x.cost||0,x.owner,x.state,x.memo])]);
   if(k==='budget')return tsv([['구분','세부 내역','예산','집행','잔액','업체','메모'],...data.budget.map(x=>[x.cat,x.item,+x.plan||0,+x.spent||0,(+x.plan||0)-(+x.spent||0),x.vendor,x.memo])]);
 }
@@ -569,8 +611,8 @@ async function restore(){
   if(!o||typeof o!=='object'||!o.data){toast('백업 형식이 아니에요');return}
   if(!ready()){toast('저장소를 불러온 뒤 다시 해 주세요');return}
   let n=0;
-  for(const c of COLLS){const a=Array.isArray(o.data[c])?o.data[c]:[];for(const it of a){if(it&&typeof it==='object'){const x={};F[c].forEach(f=>{x[f.k]=f.t==='num'?(+it[f.k]||0):String(it[f.k]??'')});x.id=String(it.id||uid()).replace(/[^A-Za-z0-9_\-.~:@+]/g,'')||uid();await save(c,x,true);n++}}}
-  if(o.cfg&&o.cfg.start&&o.cfg.end)await saveCfg({name:String(o.cfg.name||DEF.name),start:String(o.cfg.start),end:String(o.cfg.end)});
+  for(const c of COLLS){const a=Array.isArray(o.data[c])?o.data[c]:[];for(const it of a){if(it&&typeof it==='object'){const x={};F[c].forEach(f=>{x[f.k]=f.t==='num'?(+it[f.k]||0):f.t==='dec'?(it[f.k]===''||it[f.k]==null||isNaN(+it[f.k])?'':+it[f.k]):String(it[f.k]??'')});x.id=String(it.id||uid()).replace(/[^A-Za-z0-9_\-.~:@+]/g,'')||uid();await save(c,x,true);n++}}}
+  if(o.cfg&&o.cfg.start&&o.cfg.end){const n={};Object.keys(DEF).forEach(k=>{if(o.cfg[k]!=null)n[k]=k==='cap'?(+o.cfg[k]||0):String(o.cfg[k])});await saveCfg(n)}
   r.value='';toast(n+'개 항목을 되살렸어요');
 }
 async function loadTpl(){
@@ -623,7 +665,7 @@ $('#q-n').addEventListener('input',renderNotes);
 $('#f-mk').addEventListener('input',renderMascot);
 $('#cfg-form').addEventListener('submit',e=>{
   e.preventDefault();
-  const n={name:$('#cfg-name').value.trim()||DEF.name,start:$('#cfg-start').value,end:$('#cfg-end').value};
+  const n={name:$('#cfg-name').value.trim()||DEF.name,theme:$('#cfg-theme').value.trim(),start:$('#cfg-start').value,end:$('#cfg-end').value,preStart:$('#cfg-pre1').value,preEnd:$('#cfg-pre2').value,cap:Math.max(0,Math.round(+$('#cfg-cap').value||0)),mascot:$('#cfg-mas').value.trim()};
   if(!n.start||!n.end||n.end<n.start){toast('폐막일이 개막일보다 앞설 수 없어요');return}
   document.activeElement?.blur();saveCfg(n);
 });
