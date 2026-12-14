@@ -226,7 +226,7 @@ body.ro .zone{cursor:default}
 @keyframes hop{to{transform:translateY(-6px)}}
 .onb.flip img{animation-name:hopf}
 @keyframes hopf{from{transform:scaleX(-1)}to{transform:scaleX(-1) translateY(-6px)}}
-@media (max-width:640px){.world{height:470px}.w-card{max-height:45%}.w-clock{font-size:16px;padding:4px 12px}.w-days button{padding:5px 8px;font-size:12px}}
+@media (max-width:640px){.w-zoom{gap:5px}.w-zoom button{width:44px;min-height:36px;font-size:16px}.w-zoom [data-act=wrot]{display:none}#w-follow{font-size:10px}.world{height:470px}.w-card{max-height:45%}.w-clock{font-size:16px;padding:4px 12px}.w-days button{padding:5px 8px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.tent .flag,.tent .live,.ppl i,.onb img{animation:none!important}}
 
 .world .ground{background:#a6d98a}
@@ -268,8 +268,23 @@ body.ro .zone{cursor:default}
 .w-objs{margin:10px 0}
 .hsec{grid-column:1/-1;margin-bottom:16px;min-width:0}.hsec>h3{margin-top:0}
 .tap[data-act]{cursor:pointer}
+.panel.hsec{background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(44,47,90,.05);padding:20px 22px}.hsec>h3{font-size:20px;margin:0 0 14px}
+#v-home .crumb{margin-bottom:16px}
+.more-l{display:inline-block;margin-top:10px;font-weight:800;color:var(--mag);text-decoration:none;font-size:14px}
+details.more{margin-top:4px}details.more>summary{cursor:pointer;list-style:none;font-weight:800;color:var(--ink);padding:14px 18px;border-radius:14px;background:#f4f3f7;display:flex;align-items:center;gap:8px;margin-bottom:14px}details.more>summary::-webkit-details-marker{display:none}details.more>summary::before{content:'▸';transition:transform .2s}details.more[open]>summary::before{transform:rotate(90deg)}
+.dc-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -4px 12px;padding:0 4px 4px}
+.dc-tabs button{flex:none;border:0;border-radius:12px;background:#f4f3f7;padding:7px 12px;font-weight:800;color:var(--ink);cursor:pointer;text-align:start;font-size:14px}
+.dc-tabs button small{display:block;font-weight:600;font-size:11.5px;color:var(--mute)}
+.dc-tabs button[aria-pressed=true]{background:var(--navy);color:#fff}.dc-tabs button[aria-pressed=true] small{color:#eed04b}
+.dc-g{margin-bottom:14px;--gc:var(--mag)}.dc-g.g1{--gc:var(--cyan)}.dc-g.g2{--gc:var(--grn)}.dc-g.g3{--gc:var(--brn)}
+.dc-g h4{margin:0 0 6px;font-size:15px;font-weight:900;color:var(--gc);display:flex;align-items:baseline;gap:6px}.dc-g h4 small{color:var(--mute);font-weight:600;font-size:12px}
+.dc-i{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gc);border-radius:12px;padding:10px 12px;margin-bottom:6px;cursor:pointer;color:var(--ink)}
+.dc-i .dt{font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.25}.dc-i .dt small{display:block;font-weight:600;font-size:11.5px;color:var(--mute)}
+.dc-i .db b{display:block;font-weight:800;font-size:15px;line-height:1.35}.dc-i .db small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.dc-empty{padding:18px 0;text-align:center}.dc-add{width:100%;margin-top:4px}
+@media(max-width:600px){.panel.hsec{padding:16px 14px;border-radius:16px}.hsec>h3{font-size:18px}}
 .w-help{font-size:13px;margin:6px 0 10px;line-height:1.6}.w-help .osm{display:block;font-size:11.5px;opacity:.8}
-.zd{margin-top:12px}.zd summary{cursor:pointer;font-weight:800;color:var(--ink);padding:10px 14px;background:rgba(255,255,255,.7);border-radius:12px;list-style:none;display:flex;align-items:center;gap:8px}.zd summary::-webkit-details-marker{display:none}.zd summary::before{content:'▸';transition:transform .2s}.zd[open] summary::before{transform:rotate(90deg)}.zd summary span{color:var(--mute);font-weight:700;font-size:13px}.zd[open] .zones{margin-top:12px}
+.zd{margin-top:12px}.zd summary{cursor:pointer;font-weight:800;color:var(--ink);padding:10px 14px;background:#f4f3f7;border-radius:12px;list-style:none;display:flex;align-items:center;gap:8px}.zd summary::-webkit-details-marker{display:none}.zd summary::before{content:'▸';transition:transform .2s}.zd[open] summary::before{transform:rotate(90deg)}.zd summary span{color:var(--mute);font-weight:700;font-size:13px}.zd[open] .zones{margin-top:12px}
 .grid2>.panel.wide{grid-column:1/-1}
 @media(hover:hover){.row .tap:hover b{text-decoration:underline;text-underline-offset:3px}}
 .wo-cnt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;font-size:13px}.wo-cnt span{background:#f3f1ec;border-radius:999px;padding:3px 10px;font-weight:700}
@@ -401,7 +416,6 @@ body.ro .chk,body.ro .pose{pointer-events:none}
 <main class="wrap">
   <section id="v-home" data-c="m">
     <div class="crumb"><i class=on></i><i></i><i></i><i></i><i></i><b>01</b>한눈에</div>
-    <h2>개막까지, 하나씩 준비 완료</h2>
     <div class="panel hsec"><h3>행사장 구역도</h3>
     <div id="pv-map">
       <div class="seg" id="map-mode"><button type="button" data-act="mmode" data-v="world">축제 월드</button><button type="button" data-act="mmode" data-v="flat">스팟 편집 (평면)</button></div>
@@ -437,16 +451,18 @@ body.ro .chk,body.ro .pose{pointer-events:none}
       <div class="days" id="tt-area"></div>
       <p class="muted" style="margin:0 0 10px" id="tt-hint"></p>
       <div class="tt-wrap"><table class="tt" id="tt"></table></div>
+      <div class="ttc" id="ttc" hidden></div>
     </div>
     </div>
+    <div class="panel hsec"><h3>마감 챙기기 <small class="muted" style="font-size:13px;font-weight:600">지난 것 · 2주 안</small></h3><ul class="list" id="home-late"></ul><ul class="list" id="home-soon"></ul><a class="more-l" href="#tasks">할 일 전체 보기 →</a></div>
+    <details class="more"><summary>목표 · 진행률 · 최근 변경 더 보기</summary>
     <div class="strip" id="home-strip"><span class="pill">’27 핵심 목표</span><span id="home-goals">목표 탭에서 지표를 넣어 주세요</span></div>
     <div class="grid2">
-      <div class="panel late"><h3>기한 지난 할 일</h3><ul class="list" id="home-late"></ul></div>
-      <div class="panel"><h3>앞으로 2주 마감</h3><ul class="list" id="home-soon"></ul></div>
       <div class="panel"><h3>분야별 진행률</h3><div class="catbars" id="home-cats"></div></div>
       <div class="panel"><h3>축제 기간 프로그램</h3><div class="catbars" id="home-prog"></div></div>
       <div class="panel" style="grid-column:1/-1;--st:#e5f6fa;--sc:var(--cyan)"><h3>최근 변경</h3><ul class="list" id="home-recent"></ul></div>
     </div>
+    </details>
   </section>
 
   <section id="v-goals" data-c="c" hidden>
@@ -788,9 +804,9 @@ function renderHome(){
   $('#home-goals').innerHTML=kk.length?kk.map(x=>`${esc(x.name)} <b>${x.target===''?'-':esc(nf(x.target))}${esc(x.unit||'')}</b>`).join(' &nbsp;·&nbsp; '):'목표 탭에서 지표를 넣어 주세요';
   const t=today(),open=data.tasks.filter(x=>x.status!=='done'&&x.due);
   const late=open.filter(x=>x.due<t).sort(byDue),soon=open.filter(x=>x.due>=t&&diff(t,x.due)<=14).sort(byDue);
-  const noTasks=!data.tasks.length;$('#home-late').closest('.panel').hidden=!late.length;$('#home-soon').closest('.panel').classList.toggle('wide',!late.length);
-  $('#home-late').innerHTML=late.length?late.slice(0,8).map(taskRow).join('')+(late.length>8?`<li class="muted" style="padding-top:10px">외 ${late.length-8}건 · <a href="#tasks">할 일에서 보기</a></li>`:''):`<li class="muted" style="padding:12px 0">기한 지난 할 일이 없어요.</li>`;
-  $('#home-soon').innerHTML=noTasks?`<li>${emptyBox('아직 할 일이 없어요. 기본 준비일정을 불러오거나 직접 추가해 보세요.','tasks','할 일 추가')}<div class="acts" style="justify-content:center"><button class="btn ghost" data-act="tpl">기본 준비일정 불러오기</button></div></li>`:soon.length?soon.map(taskRow).join(''):`<li class="muted" style="padding:12px 0">2주 안에 마감되는 일이 없어요.</li>`;
+  const noTasks=!data.tasks.length;
+  $('#home-late').innerHTML=late.slice(0,8).map(taskRow).join('')+(late.length>8?`<li class="muted" style="padding-top:10px">지난 일 외 ${late.length-8}건</li>`:'');
+  $('#home-soon').innerHTML=noTasks?`<li>${emptyBox('아직 할 일이 없어요. 기본 준비일정을 불러오거나 직접 추가해 보세요.','tasks','할 일 추가')}<div class="acts" style="justify-content:center"><button class="btn ghost" data-act="tpl">기본 준비일정 불러오기</button></div></li>`:soon.length?soon.map(taskRow).join(''):(late.length?'':`<li class="muted" style="padding:12px 0">2주 안에 마감되는 일이 없어요.</li>`);
   const cats=CATS.map(c=>{const a=data.tasks.filter(x=>x.cat===c);return{c,n:a.length,d:a.filter(x=>x.status==='done').length}}).filter(x=>x.n);
   $('#home-cats').innerHTML=cats.length?cats.map(x=>`<div class="cb"><span>${esc(x.c)}</span><div class="bar"><i style="width:${pct(x.d,x.n)}%"></i></div><span>${x.d}/${x.n}</span></div>`).join(''):'<p class="muted">할 일을 분야별로 넣으면 진행률이 여기에 보여요.</p>';
   $('#home-prog').innerHTML=days().map(d=>{const a=data.program.filter(x=>x.day===d),k=a.filter(x=>x.state==='확정').length;return `<div class="cb"><span>${esc(fd(d))}</span><div class="bar"><i style="width:${pct(k,a.length)}%"></i></div><span>${k}/${a.length} 확정</span></div>`}).join('');
@@ -818,6 +834,8 @@ function renderGrid(){
   const fest=days(),P=data.program;
   $('#tt-area').innerHTML=[...ARS.slice(0,3),'전체'].map(a=>{const n=a==='전체'?P.length:P.filter(x=>arOf(x)===a).length;return `<button type="button" data-act="tta" data-a="${a}" aria-pressed="${a===ttA}">${a==='전체'?'전체 (장소별)':esc(a)}<small>${n}개 프로그램</small></button>`}).join('');
   $('#tt-hint').textContent=ro?'칸을 누르면 프로그램 정보가 보여요.':ttA==='전체'?'칸을 누르면 바로 고칠 수 있어요. 노란 칸은 매일 운영이에요.':'프로그램을 누르면 고치고, 빈 칸의 ＋를 누르면 그 날짜·시간에 바로 추가돼요. 노란 줄은 매일 운영이에요.';
+  const mob=MQ.matches;$('.tt-wrap').hidden=mob;$('#ttc').hidden=!mob;
+  if(mob){$('#tt-hint').textContent=ro?'날짜를 고르면 그날 프로그램이 시간순으로 나와요.':'날짜를 고르면 그날 프로그램이 시간순으로 나와요. 누르면 고칠 수 있어요.';return renderDayCards()}
   if(ttA==='전체')return renderVenueGrid();
   const A=ttA,a=P.filter(x=>arOf(x)===A),sk=x=>(x.start||'99')+x.title;
   const pre=a.filter(x=>x.day!=='all'&&!fest.includes(x.day));
@@ -830,6 +848,20 @@ function renderGrid(){
     h+=`<tr><th class="hr">${hh}:00</th>${fest.map(d=>{const c=a.filter(x=>x.day===d&&x.start&&+x.start.slice(0,2)===H).sort((x,y)=>sk(x).localeCompare(sk(y)));return `<td class="slot${c.length?'':' empty-c'}">${c.map(x=>ti(x,1)).join('')}${plus({area:A,day:d,start:hh+':00'},fd(d)+' '+hh+'시 프로그램 추가')}</td>`}).join('')}</tr>`}
   h+=`<tr><th class="hr">시간 미정</th>${fest.map(d=>{const c=a.filter(x=>x.day===d&&!x.start);return `<td class="slot${c.length?'':' empty-c'}">${c.map(x=>ti(x,1)).join('')}${plus({area:A,day:d},fd(d)+' 시간 미정 프로그램 추가')}</td>`}).join('')}</tr>`;
   $('#tt').innerHTML=h+'</tbody>';
+}
+const MQ=matchMedia('(max-width:640px)');MQ.addEventListener?.('change',()=>renderGrid());let ttD=null;
+function renderDayCards(){
+  const fest=days(),P=data.program,A=ttA,inA=x=>A==='전체'||arOf(x)===A;
+  const pre=[...new Set(P.filter(x=>inA(x)&&x.day&&x.day!=='all'&&x.day!=='tbd'&&!fest.includes(x.day)).map(x=>x.day))].sort();
+  const tabs=[...(pre.length?['pre']:[]),...fest,'all'],on=d=>x=>inA(x)&&(d==='pre'?pre.includes(x.day):x.day===d);
+  if(!tabs.includes(ttD))ttD=fest.includes(today())?today():fest[0];
+  const lab=d=>d==='pre'?'사전행사':d==='all'?'매일 운영':fd(d);
+  const sel=P.filter(on(ttD)).sort((a,b)=>((a.day||'')+(a.start||'99')).localeCompare((b.day||'')+(b.start||'99'))||String(a.title).localeCompare(String(b.title)));
+  const groups=A==='전체'?ARS.map(a=>[a,sel.filter(x=>arOf(x)===a)]).filter(g=>g[1].length):[[A,sel]];
+  const item=x=>`<button type="button" class="dc-i" data-act="tedit" data-id="${esc(x.id)}"><span class="dt">${ttD==='pre'?`<small>${esc(fd(x.day))}</small>`:''}${esc(x.start||'시간 미정')}${x.end?`<small>~${esc(x.end)}</small>`:''}</span><span class="db"><b>${esc(x.title)}</b><small>${esc(venShort(x.venue))}</small></span><span class="dot s-${esc(x.state||'미정')}" title="${esc(x.state||'미정')}"></span></button>`;
+  $('#ttc').innerHTML=`<div class="dc-tabs">${tabs.map(d=>`<button type="button" data-act="ttd" data-d="${d}" aria-pressed="${d===ttD}">${esc(lab(d))}<small>${P.filter(on(d)).length}개</small></button>`).join('')}</div>`
+    +(groups.length&&groups[0][1].length?groups.map(([a,xs])=>`<div class="dc-g g${Math.max(0,ARS.indexOf(a))}"><h4>${esc(a)}<small>${xs.length}개</small></h4>${xs.map(item).join('')}</div>`).join(''):'<p class="muted dc-empty">이 날 등록된 프로그램이 없어요.</p>')
+    +(ro?'':`<button type="button" class="btn ghost dc-add" data-act="tadd" data-pre="${esc(JSON.stringify({area:A==='전체'?'온양온천역':A,day:ttD==='pre'?(cfg.preStart||fest[0]):ttD}))}">＋ 프로그램 추가</button>`);
 }
 function renderVenueGrid(){
   const fest=days(),P=data.program,sk=x=>(x.start||'99')+x.title;
@@ -1029,7 +1061,7 @@ function build3(){
   const rock=new T.Mesh(new T.CylinderGeometry(58,20,26,9),new T.MeshLambertMaterial({color:0x7d5636,flatShading:true}));rock.scale.set(WWd/120,1.1,WHd/120);rock.position.set(WX,-22,WZ);G.add(rock);
   if(!def){const t=new T.TextureLoader().load(mapSrc(m));t.encoding=T.sRGBEncoding;const pl=new T.Mesh(new T.PlaneGeometry(140,82.1),new T.MeshLambertMaterial({map:t}));pl.rotation.x=-Math.PI/2;pl.position.y=.03;pl.receiveShadow=true;G.add(pl);return}
   // 골목 바닥(동네 블록)
-  const blockT=cv(64,64,(g,w,h)=>{g.fillStyle='#c9c7c0';g.fillRect(0,0,w,h);for(let i=0;i<120;i++){g.fillStyle=i%2?'#c0beb6':'#d2d0c9';g.fillRect(Math.random()*w,Math.random()*h,2,2)}});blockT.wrapS=blockT.wrapT=T.RepeatWrapping;blockT.repeat.set(14,8);
+  const blockT=cv(64,64,(g,w,h)=>{g.fillStyle='#d8d3c6';g.fillRect(0,0,w,h);for(let i=0;i<120;i++){g.fillStyle=i%2?'#cfc9bb':'#e0dbcf';g.fillRect(Math.random()*w,Math.random()*h,2,2)}});blockT.wrapS=blockT.wrapT=T.RepeatWrapping;blockT.repeat.set(14,8);
   blockT.repeat.set(WWd/10,WHd/10);const bp=new T.Mesh(new T.PlaneGeometry(WWd,WHd),new T.MeshLambertMaterial({map:blockT}));bp.rotation.x=-Math.PI/2;bp.position.x=WX;bp.position.z=WZ;bp.position.y=.01;bp.receiveShadow=true;G.add(bp);
   // 공터
   const lotT=cv(128,128,(g,w,h)=>{g.fillStyle='#b9a47c';g.fillRect(0,0,w,h);for(let i=0;i<500;i++){g.fillStyle=['#a9c07e','#c4ae86','#9db574'][i%3];g.fillRect(Math.random()*w,Math.random()*h,4,4)}});
@@ -1178,8 +1210,11 @@ function wFrame(ts){
   camApply();X.r.render(X.sc,X.cam);
   // 라벨
   const el=$('#world'),w=el.clientWidth,h=el.clientHeight,v=new T.Vector3(),far=W.cam.dist>150;
-  W.tents.forEach(t=>{v.set(t.g.position.x,t.top,t.g.position.z).project(X.cam);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;t.el.style.display=vis?'':'none';if(vis){t.el.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px)`;t.el.classList.toggle('far',far)}});
-  W.objs.forEach(t=>{v.set(t.g.position.x,t.top,t.g.position.z).project(X.cam);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;t.el.style.display=vis?'':'none';if(vis){t.el.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px)`;t.el.classList.toggle('far',far)}});
+  {const placed=[],ov=(x,y,bw)=>placed.some(b=>Math.abs(b[0]-x)*2<b[2]+bw+6&&Math.abs(b[1]-y)<24),L=[...W.tents.map(t=>[t,0,t.stg?3:t.el.classList.contains('on')?2:1]),...W.objs.map(t=>[t,1,0])].sort((a,b)=>b[2]-a[2]);
+  L.forEach(([t,isO])=>{v.set(t.g.position.x,t.top,t.g.position.z).project(X.cam);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;if(!vis){t.el.style.display='none';return}
+    const x=(v.x+1)/2*w,y=(1-v.y)/2*h;t.el.style.display='';t.el.style.transform=`translate(${x}px,${y}px)`;
+    if(!(t.wf>30)){t.el.classList.remove('far');t.wf=t.el.offsetWidth}
+    const f=far||ov(x,y,t.wf);if(f&&isO&&ov(x,y,26)){t.el.style.display='none';return}placed.push([x,y,f?26:t.wf]);t.el.classList.toggle('far',f)})}
   const sy=$('#w-say');if(!sy.hidden){v.set(ox,4.6,oz).project(X.cam);sy.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px)`}
   W.raf=requestAnimationFrame(wFrame);
 }
@@ -1401,6 +1436,7 @@ document.addEventListener('click',e=>{
   else if(a==='tedit'){if(!ro)openForm('program',b.dataset.id)}
   else if(a==='tadd'){if(!ro)openForm('program',null,JSON.parse(b.dataset.pre||'{}'))}
   else if(a==='tta'){ttA=b.dataset.a;renderGrid()}
+  else if(a==='ttd'){ttD=b.dataset.d;renderGrid()}
   else if(a==='mmode'){mmode=b.dataset.v;placing=false;renderMap();wLoop()}
   else if(a==='wday'){W.day=b.dataset.d;document.querySelectorAll('#w-days button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===W.day));wTime()}
   else if(a==='wplay'){W.play=!W.play;b.textContent=W.play?'❚❚':'▶';b.setAttribute('aria-label',W.play?'멈추기':'시간 흐르게 하기')}
