@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>이순신 축제 기획 도우미</title>
-<meta name="claude:search" content="지역 축제 하나를 준비하는 기획 담당자가 혼자 쓰는 업무 보드. 개막까지 남은 날짜, 분야별 할 일과 마감, 축제 기간 날짜별 프로그램 시간표, 예산 대비 집행액, 협력처 연락처, 회의 메모, 마스코트 활용 계획, 핵심 목표 지표를 한곳에서 기록하고 관리한다. 짙은 청색 머리띠에 노란 마스코트가 말풍선으로 상황을 알려 주고, 그 아래 탭으로 나뉜 화면이며, 프로젝트 관리 도구나 행사 준비 체크리스트와 비슷하다.">
+<meta name="claude:search" content="지역 축제 하나를 준비하는 기획 담당자가 혼자 쓰는 업무 보드. 개막까지 남은 날짜, 분야별 할 일과 마감, 축제 기간 날짜별 프로그램 시간표, 예산 대비 집행액, 협력처 연락처, 회의 메모, 마스코트 활용 계획, 핵심 목표 지표, 협조 부서별 분담 업무를 한곳에서 기록하고 관리한다. 짙은 청색 머리띠에 노란 마스코트가 말풍선으로 상황을 알려 주고, 그 아래 탭으로 나뉜 화면이며, 프로젝트 관리 도구나 행사 준비 체크리스트와 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@ ul.list{list-style:none;margin:0;padding:0}
 .due{text-align:end;font-size:15px;white-space:nowrap}
 .due small{display:block}
 .due.late,.due.late small{color:var(--red);font-weight:700}
-.ed{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--mute);cursor:pointer;font-size:14px}
+.ed{white-space:nowrap;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--mute);cursor:pointer;font-size:14px}
 .tag{display:inline-block;padding:0 8px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:13px}
 .grp{margin:22px 0 4px;font-size:15px;color:var(--mute);font-weight:700}
 .badge{font-size:13px;padding:2px 10px;border-radius:999px;font-weight:700;white-space:nowrap}
@@ -187,7 +187,7 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
 
 <nav class="tabs" aria-label="화면">
   <div class="wrap">
-    <a href="#home">한눈에</a><a href="#goals">목표</a><a href="#tasks">할 일</a><a href="#program">프로그램</a><a href="#budget">예산</a><a href="#contacts">연락처</a><a href="#mascot">마스코트</a><a href="#notes">회의 메모</a><a href="#setup">설정·백업</a>
+    <a href="#home">한눈에</a><a href="#goals">목표</a><a href="#tasks">할 일</a><a href="#program">프로그램</a><a href="#budget">예산</a><a href="#depts">실무추진단</a><a href="#contacts">연락처</a><a href="#mascot">마스코트</a><a href="#notes">회의 메모</a><a href="#setup">설정·백업</a>
   </div>
 </nav>
 
@@ -244,6 +244,18 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
     <div id="b-table"></div>
   </section>
 
+  <section id="v-depts" hidden>
+    <h2>실무추진단 부서 분담</h2>
+    <div class="big">
+      <div><small>참여 부서</small><strong id="d-n">0</strong></div>
+      <div><small>연계행사</small><strong id="d-l">0</strong></div>
+      <div><small>부서 예산 합계</small><strong id="d-b">0원</strong></div>
+      <div class="acc"><small>협의 확정</small><strong id="d-ok">0</strong></div>
+    </div>
+    <div class="tool"><input id="q-d" type="search" placeholder="부서·업무 검색" aria-label="부서 검색"><select id="f-dg" aria-label="구분"><option value="">전체</option><option>프로그램 진행</option><option>시설·운영 지원</option></select><button class="btn" data-act="add" data-c="depts">부서 업무 추가</button></div>
+    <div id="d-list"></div>
+  </section>
+
   <section id="v-contacts" hidden>
     <h2>연락처</h2>
     <div class="tool"><input id="q-c" type="search" placeholder="이름·소속·역할 검색" aria-label="연락처 검색"><button class="btn" data-act="add" data-c="contacts">연락처 추가</button></div>
@@ -252,6 +264,7 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
 
   <section id="v-mascot" hidden>
     <h2 id="m-title">마스코트 포즈</h2>
+    <p class="muted" id="m-desc"></p>
     <p class="muted">포즈마다 어울리는 쓰임을 적어 뒀어요. 카드를 누르면 그 포즈로 활용 계획을 바로 추가할 수 있어요.</p>
     <div class="mk" id="poses"></div>
     <h2>마스코트 활용 계획</h2>
@@ -272,6 +285,7 @@ dialog::backdrop{background:rgba(8,20,40,.55)}
         <form id="cfg-form" class="fields">
           <label class="full" for="cfg-name">축제 이름<input id="cfg-name" name="name" required></label>
           <label class="full" for="cfg-theme">주제<input id="cfg-theme" name="theme"></label>
+          <label class="full" for="cfg-concept">콘셉트<input id="cfg-concept"></label>
           <label for="cfg-pre1">사전행사 시작<input id="cfg-pre1" type="date"></label>
           <label for="cfg-pre2">사전행사 끝<input id="cfg-pre2" type="date"></label>
           <label for="cfg-cap">총 사업비(원)<input id="cfg-cap" type="number" inputmode="numeric" min="0"></label>
@@ -315,7 +329,8 @@ const CATS=['총괄','프로그램','홍보','안전','수용태세','친환경'
 const BCATS=['행사운영','공연·출연료','무대·시설','홍보','안전·의료','체험·부스','인건비·자원봉사','기타'];
 const ST={todo:'예정',doing:'진행 중',done:'완료'};
 const PST=['미정','조율중','확정'];
-const COLLS=['tasks','program','budget','contacts','notes','mascot','kpi'];
+const COLLS=['tasks','program','budget','contacts','notes','mascot','kpi','depts'];
+const DST=['협의 전','협의 중','확정'];
 const SLOTS=['','오전','오후','저녁','야간','종일'];
 const MK=['굿즈','포토존','인형탈·조형물','SNS·온라인','홍보물','현장 안내','기타'];
 const MST=['아이디어','진행 중','완료'];
@@ -332,11 +347,11 @@ const POSES=[
  {k:'turnaround',n:'앉은 자세 4면도',u:'좌상·인형 굿즈·조형물 제작 업체에 전달할 기준 이미지',w:1}];
 const PN=Object.fromEntries(POSES.map(p=>[p.k,p.n]));
 const MTPL=[[-50,'굿즈','굿즈 제작 발주 (스티커·뱃지·키링)','face'],[-45,'홍보물','포스터·현수막 메인 비주얼에 마스코트 반영','wave'],[-40,'인형탈·조형물','인형탈 제작·대여 및 연기자 섭외','front'],[-30,'SNS·온라인','D-30 카운트다운 카드뉴스 연재 시작','cheer'],[-25,'현장 안내','안내 사인물·방향 표지에 마스코트 적용','sit-wave'],[-21,'SNS·온라인','마스코트 포즈 따라 하기 인증샷 이벤트','cheer'],[-20,'포토존','행사장 입구 대형 마스코트 포토존 설치 준비','wave'],[-15,'굿즈','스탬프 투어 완주 기념품 (마스코트 스티커)','face'],[-10,'기타','자원봉사자 명찰·티셔츠 마스코트 디자인','face'],[0,'인형탈·조형물','개막식·거리 행렬 인형탈 등장 및 하루 2회 포토타임','wave'],['end1','SNS·온라인','폐막 감사 인사 카드 (하트 포즈)','heart'],['end3','SNS·온라인','관람객 만족도 조사 참여 독려 게시물','heart'],['end1','포토존','"다음에 또 만나요" 출구 포토존','back-peace']];
-const DEF={name:'제66회 아산 성웅 이순신 축제',theme:'다시 이순신, 깨어나는 아산 : 충효의 혼을 열다',start:'2027-04-30',end:'2027-05-03',preStart:'2027-04-25',preEnd:'2027-04-29',cap:2300000000,mascot:'온북이'};
+const DEF={name:'제66회 아산 성웅 이순신 축제',theme:'다시 이순신, 깨어나는 아산 : 충효의 혼을 열다',start:'2027-04-30',end:'2027-05-03',preStart:'2027-04-28',preEnd:'2027-04-29',cap:2300000000,mascot:'온북이',concept:'문무를 겸비한 이순신의 도시, 아산 : 충효의 혼이 깃든 지혜의 땅',mascotDesc:'온: 따뜻한 온천도시(溫), 모두가 함께하는 축제(온), 축제의 열기(ON) · 북: 거북선의 북'};
 const LS='fest-planner-v1';
 const WD='일월화수목금토';
 let cfg={...DEF};
-const data={tasks:[],program:[],budget:[],contacts:[],notes:[],mascot:[],kpi:[]};
+const data={tasks:[],program:[],budget:[],contacts:[],notes:[],mascot:[],kpi:[],depts:[]};
 let db=null,mode='loading',progDay=null,lastDel=null,toastT=null,editing=null;
 
 const pad=n=>String(n).padStart(2,'0');
@@ -345,26 +360,28 @@ const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m|
 const today=()=>ymd(new Date());
 const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const addD=(s,n)=>{const d=pd(s);return ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))};
-const fd=s=>{if(!s)return'';if(s==='tbd')return'날짜 미정';const d=pd(s);return(d.getMonth()+1)+'.'+d.getDate()+'('+WD[d.getDay()]+')'};
+const fd=s=>{if(!s)return'';if(s==='tbd')return'날짜 미정';if(s==='all')return'매일 (전 기간)';const d=pd(s);return(d.getMonth()+1)+'.'+d.getDate()+'('+WD[d.getDay()]+')'};
 const fdl=s=>{const d=pd(s);return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.('+WD[d.getDay()]+')'};
 const won=n=>(Number(n)||0).toLocaleString('ko-KR')+'원';
 const nf=v=>(+v).toLocaleString('ko-KR',{maximumFractionDigits:1});
 const eok=n=>(+n>=1e8?nf(+n/1e8)+'억 원':won(n));
 const pct=(a,b)=>b>0?Math.round(a/b*100):0;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const pdays=()=>{const r=[];let s=addD(cfg.preStart&&cfg.preStart<cfg.start?cfg.preStart:cfg.start,-4);for(let i=0;i<30&&s<=cfg.end;i++){r.push(s);s=addD(s,1)}return r};
 const days=()=>{const r=[];let s=cfg.start;for(let i=0;i<14&&s<=cfg.end;i++){r.push(s);s=addD(s,1)}return r.length?r:[cfg.start]};
 const has=(x,q)=>!q||Object.values(x).some(v=>String(v??'').toLowerCase().includes(q));
 
 const F={
   tasks:[{k:'title',l:'할 일',t:'text',req:1,full:1},{k:'cat',l:'분야',t:'sel',o:CATS},{k:'status',l:'상태',t:'sel',o:Object.keys(ST),lab:x=>ST[x]},{k:'owner',l:'담당',t:'text'},{k:'due',l:'마감일',t:'date'},{k:'memo',l:'메모',t:'area'}],
-  program:[{k:'title',l:'프로그램명',t:'text',req:1,full:1},{k:'day',l:'날짜',t:'sel',o:()=>[...days(),'tbd'],lab:fd},{k:'state',l:'상태',t:'sel',o:PST},{k:'slot',l:'시간대',t:'sel',o:SLOTS,lab:x=>x||'선택 안 함'},{k:'venue',l:'장소',t:'text',list:'venues'},{k:'start',l:'시작',t:'time'},{k:'end',l:'종료',t:'time'},{k:'owner',l:'담당·출연',t:'text'},{k:'memo',l:'메모',t:'area'}],
+  program:[{k:'title',l:'프로그램명',t:'text',req:1,full:1},{k:'day',l:'날짜',t:'sel',o:()=>[...pdays(),'all','tbd'],lab:fd},{k:'state',l:'상태',t:'sel',o:PST},{k:'slot',l:'시간대',t:'sel',o:SLOTS,lab:x=>x||'선택 안 함'},{k:'venue',l:'장소',t:'text',list:'venues'},{k:'start',l:'시작',t:'time'},{k:'end',l:'종료',t:'time'},{k:'owner',l:'담당·출연',t:'text'},{k:'memo',l:'메모',t:'area'}],
   budget:[{k:'item',l:'세부 내역',t:'text',req:1,full:1},{k:'cat',l:'구분',t:'sel',o:BCATS},{k:'vendor',l:'업체·지급처',t:'text'},{k:'plan',l:'예산(원)',t:'num'},{k:'spent',l:'집행액(원)',t:'num'},{k:'memo',l:'메모',t:'area'}],
   contacts:[{k:'name',l:'이름',t:'text',req:1},{k:'role',l:'직책·역할',t:'text'},{k:'org',l:'소속',t:'text',full:1},{k:'phone',l:'전화',t:'tel'},{k:'email',l:'이메일',t:'email'},{k:'memo',l:'메모',t:'area'}],
   mascot:[{k:'title',l:'활용 항목',t:'text',req:1,full:1},{k:'kind',l:'구분',t:'sel',o:MK},{k:'pose',l:'사용 포즈',t:'sel',o:POSES.map(p=>p.k),lab:k=>PN[k]||k},{k:'date',l:'일정',t:'date'},{k:'state',l:'상태',t:'sel',o:MST},{k:'qty',l:'수량·규격',t:'text'},{k:'cost',l:'예산(원)',t:'num'},{k:'owner',l:'담당·업체',t:'text'},{k:'memo',l:'메모',t:'area'}],
   kpi:[{k:'name',l:'지표',t:'text',req:1,full:1},{k:'unit',l:'단위',t:'text'},{k:'dir',l:'방향',t:'sel',o:['up','down'],lab:x=>x==='down'?'낮을수록 좋음':'높을수록 좋음'},{k:'base',l:'2026 실적',t:'dec'},{k:'target',l:'2027 목표',t:'dec'},{k:'actual',l:'2027 실적',t:'dec'},{k:'order',l:'정렬 순서',t:'num'},{k:'memo',l:'메모·출처',t:'area'}],
+  depts:[{k:'dept',l:'부서',t:'text',req:1},{k:'grp',l:'구분',t:'sel',o:['프로그램 진행','시설·운영 지원']},{k:'work',l:'주요 업무',t:'text',req:1,full:1},{k:'linked',l:'연계행사',t:'text'},{k:'budget',l:'예산(원)',t:'num'},{k:'owner',l:'담당자',t:'text'},{k:'phone',l:'연락처',t:'tel'},{k:'state',l:'협의 상태',t:'sel',o:DST},{k:'memo',l:'메모',t:'area'}],
   notes:[{k:'title',l:'제목',t:'text',req:1},{k:'date',l:'날짜',t:'date'},{k:'body',l:'내용',t:'area'}]
 };
-const NAME={tasks:'할 일',program:'프로그램',budget:'예산 항목',contacts:'연락처',notes:'메모',mascot:'활용 계획',kpi:'목표'};
+const NAME={tasks:'할 일',program:'프로그램',budget:'예산 항목',contacts:'연락처',notes:'메모',mascot:'활용 계획',kpi:'목표',depts:'부서 업무'};
 
 const TPL=[[-135,'총괄','기본계획(안) 수립 및 결재'],[-125,'총괄','추진위원회·자문회의 개최'],[-115,'예산·계약','세부 예산 편성 및 집행계획 수립'],[-105,'예산·계약','운영 대행 제안요청서(RFP) 작성'],[-95,'예산·계약','운영 대행사 입찰 공고'],[-90,'프로그램','주제·콘셉트 및 프로그램 구성안 확정'],[-80,'예산·계약','제안서 평가 및 계약 체결'],[-75,'프로그램','축하공연 출연진 섭외'],[-65,'프로그램','거리 행렬(퍼레이드) 참가단체 섭외'],[-60,'프로그램','체험·전시 부스 운영자 모집 공고'],[-60,'시설·부스','행사장 배치도(안) 작성'],[-60,'홍보','포스터·리플릿 등 홍보물 디자인 확정'],[-45,'홍보','보도자료 1차 배포'],[-45,'운영인력','자원봉사자 모집'],[-40,'안전','교통·주차 대책 협의 (경찰서·시청)'],[-35,'안전','안전관리계획 수립·제출 (제출 기한 확인)'],[-30,'안전','의료·소방 지원 요청'],[-30,'의전','내빈 명단 정리 및 초청장 발송'],[-30,'홍보','SNS·온라인 집중 홍보 시작'],[-20,'홍보','현수막·가로등 배너 게첨'],[-20,'안전','행사 배상책임보험 가입'],[-14,'프로그램','프로그램별 큐시트 확정'],[-10,'운영인력','자원봉사자·운영요원 사전 교육'],[-7,'의전','개막식 의전 시나리오 확정'],[-3,'시설·부스','무대·음향·조명 설치'],[-2,'시설·부스','부스·편의시설 설치'],[-1,'프로그램','개막식 리허설'],[-1,'안전','현장 합동 안전점검'],[0,'총괄','종합상황실 운영 개시'],['end1','시설·부스','행사장 철거 및 원상복구'],['end10','총괄','관람객 만족도 조사 결과 정리'],['end30','예산·계약','정산 및 결과보고서 작성']];
 
@@ -428,7 +445,7 @@ const emptyBox=(msg,c,label)=>`<div class="empty"><img src="mascot/sit-wave.webp
 
 function renderHero(){
   const t=today(),n=diff(t,cfg.start);
-  $('#h-name').textContent=cfg.name;$('#h-theme').textContent=cfg.theme||'';$('#h-mname').textContent=cfg.mascot||'';$('#m-title').textContent=(cfg.mascot||'마스코트')+' 포즈';
+  $('#h-name').textContent=cfg.name;$('#h-theme').textContent=cfg.theme||'';$('#h-mname').textContent=cfg.mascot||'';$('#m-title').textContent=(cfg.mascot||'마스코트')+' 포즈';$('#m-desc').textContent=cfg.mascotDesc||'';
   $('#h-date').textContent=fdl(cfg.start)+' – '+fdl(cfg.end).replace(/^\d+\. /,'')+(cfg.preStart&&cfg.preEnd?' · 사전행사 '+fd(cfg.preStart)+'–'+fd(cfg.preEnd):'');
   let big,sub;
   if(n>0){big='D-'+n;sub='개막까지 '+n+'일'}
@@ -482,9 +499,10 @@ function renderTasks(){
 }
 
 function renderProgram(){
-  const ds=[...days(),'tbd'];if(!ds.includes(progDay))progDay=ds[0];
-  const sk=x=>x.start||['06:00','06:00','12:00','17:00','20:00','05:00'][SLOTS.indexOf(x.slot)]||'99';
-  $('#days').innerHTML=ds.map((d,i)=>{const n=data.program.filter(x=>x.day===d).length;return `<button type="button" data-act="day" data-d="${d}" aria-pressed="${d===progDay}">${d==='tbd'?'날짜 미정':(i+1)+'일차 · '+esc(fd(d))}<small>${n}개 프로그램</small></button>`}).join('');
+  const fest=days(),pre=[...new Set(data.program.map(x=>x.day).filter(d=>d&&d!=='all'&&d!=='tbd'&&!fest.includes(d)))].sort();
+  const ds=[...pre.filter(d=>d<cfg.start),...fest,...pre.filter(d=>d>cfg.end),'all','tbd'];if(!ds.includes(progDay))progDay=fest[0];
+  const sk=x=>x.start||['99','09:00','12:00','17:00','20:00','05:00'][SLOTS.indexOf(x.slot)]||'99';
+  $('#days').innerHTML=ds.map((d,i)=>{const n=data.program.filter(x=>x.day===d).length;return `<button type="button" data-act="day" data-d="${d}" aria-pressed="${d===progDay}">${d==='tbd'?'날짜 미정':d==='all'?'매일 운영':d<cfg.start?'사전 · '+esc(fd(d)):fest.includes(d)?(fest.indexOf(d)+1)+'일차 · '+esc(fd(d)):esc(fd(d))}<small>${n}개 프로그램</small></button>`}).join('');
   const a=data.program.filter(x=>x.day===progDay).sort((x,y)=>sk(x).localeCompare(sk(y))||String(x.title).localeCompare(String(y.title)));
   const cnt=PST.map(s=>s+' '+a.filter(x=>x.state===s).length).join(' · ');
   $('#prog-sum').textContent=a.length?cnt:'';
@@ -542,16 +560,27 @@ function renderKpi(){
     ${x.memo?`<small class="muted">${esc(x.memo)}</small>`:''}</div>`}).join('')}</div>`;
 }
 
+function renderDepts(){
+  const D=data.depts,q=$('#q-d').value.trim().toLowerCase(),g=$('#f-dg').value;
+  $('#d-n').textContent=new Set(D.map(x=>x.dept)).size+'개';
+  $('#d-l').textContent=D.filter(x=>x.linked).length+'종';
+  $('#d-b').textContent=eok(D.reduce((s,x)=>s+(+x.budget||0),0));
+  $('#d-ok').textContent=D.filter(x=>x.state==='확정').length+' / '+D.length;
+  const a=D.filter(x=>(!g||x.grp===g)&&has(x,q)).sort((x,y)=>(+x.order||999)-(+y.order||999)||String(x.dept).localeCompare(String(y.dept),'ko'));
+  $('#d-list').innerHTML=!D.length?emptyBox('실무추진단 부서별 분담 업무와 예산, 담당자를 정리해 두세요.','depts','부서 업무 추가'):!a.length?'<div class="empty">검색 결과가 없어요.</div>':
+  `<table class="stack"><thead><tr><th>부서</th><th>주요 업무</th><th class="n">예산</th><th>담당·연락처</th><th>협의</th><th></th></tr></thead><tbody>${a.map(x=>`<tr><td><b>${esc(x.dept)}</b><br><small class="muted">${esc(x.grp)}</small></td><td>${x.linked?'<span class="tag">연계</span> ':''}${esc(x.work)}${x.memo?'<br><small class="muted">'+esc(x.memo)+'</small>':''}</td><td class="n">${+x.budget?won(x.budget):'-'}</td><td>${esc(x.owner)}${x.phone?'<br>'+esc(x.phone):''}</td><td><span class="badge m${Math.max(0,DST.indexOf(x.state))}">${esc(x.state||'협의 전')}</span></td><td><button class="ed" data-act="edit" data-c="depts" data-id="${esc(x.id)}">수정</button></td></tr>`).join('')}</tbody></table>`;
+}
+
 function renderSetup(){
   const f=$('#cfg-form');
-  if(!f.contains(document.activeElement)){$('#cfg-name').value=cfg.name;$('#cfg-start').value=cfg.start;$('#cfg-end').value=cfg.end;$('#cfg-theme').value=cfg.theme||'';$('#cfg-pre1').value=cfg.preStart||'';$('#cfg-pre2').value=cfg.preEnd||'';$('#cfg-cap').value=cfg.cap||'';$('#cfg-mas').value=cfg.mascot||''}
+  if(!f.contains(document.activeElement)){$('#cfg-name').value=cfg.name;$('#cfg-start').value=cfg.start;$('#cfg-end').value=cfg.end;$('#cfg-theme').value=cfg.theme||'';$('#cfg-pre1').value=cfg.preStart||'';$('#cfg-pre2').value=cfg.preEnd||'';$('#cfg-cap').value=cfg.cap||'';$('#cfg-mas').value=cfg.mascot||'';$('#cfg-concept').value=cfg.concept||''}
   document.querySelectorAll('[data-act=tpl]').forEach(b=>b.disabled=!ready());
 }
 
-function render(){renderHero();renderHome();renderTasks();renderProgram();renderBudget();renderContacts();renderNotes();renderMascot();renderKpi();renderSetup()}
+function render(){renderHero();renderHome();renderTasks();renderProgram();renderBudget();renderContacts();renderNotes();renderMascot();renderKpi();renderDepts();renderSetup()}
 
 /* ---------- routing ---------- */
-const VIEWS=['home','goals','tasks','program','budget','contacts','mascot','notes','setup'];
+const VIEWS=['home','goals','tasks','program','budget','depts','contacts','mascot','notes','setup'];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
@@ -563,7 +592,7 @@ addEventListener('hashchange',()=>{route();const n=$('nav.tabs');if(n.getBoundin
 const dlg=$('#dlg'),frm=$('#frm');
 function openForm(c,id,pre){
   const it=id?data[c].find(x=>x.id===id):null;
-  const v=it?{...it}:c==='program'?{day:progDay,state:'미정'}:c==='notes'?{date:today()}:c==='tasks'?{status:'todo',cat:$('#f-cat').value||CATS[0]}:c==='kpi'?{dir:'up',order:data.kpi.length+1}:c==='mascot'?{state:'아이디어',kind:$('#f-mk').value||MK[0],pose:'wave',...(pre||{})}:{};
+  const v=it?{...it}:c==='program'?{day:progDay,state:'미정'}:c==='notes'?{date:today()}:c==='tasks'?{status:'todo',cat:$('#f-cat').value||CATS[0]}:c==='depts'?{grp:'프로그램 진행',state:'협의 전'}:c==='kpi'?{dir:'up',order:data.kpi.length+1}:c==='mascot'?{state:'아이디어',kind:$('#f-mk').value||MK[0],pose:'wave',...(pre||{})}:{};
   editing={c,id:it?.id||null};
   frm.innerHTML=`<h3>${NAME[c]} ${it?'수정':'추가'}</h3>`+F[c].map(f=>{
     const val=v[f.k]??'',fid='f-'+c+'-'+f.k;let inp;
@@ -596,7 +625,7 @@ const tsv=rows=>rows.map(r=>r.map(v=>String(v??'').replace(/[\t\r\n]+/g,' ')).jo
 function exportText(k){
   if(k==='json')return JSON.stringify({app:'fest-planner',v:1,cfg,data},null,1);
   if(k==='tasks')return tsv([['분야','할 일','담당','마감일','상태','메모'],...[...data.tasks].sort(byDue).map(x=>[x.cat,x.title,x.owner,x.due,ST[x.status]||x.status,x.memo])]);
-  if(k==='program')return tsv([['날짜','시간대','시작','종료','프로그램','장소','담당·출연','상태','메모'],...[...data.program].sort((a,b)=>(a.day+(a.start||'')).localeCompare(b.day+(b.start||''))).map(x=>[x.day==='tbd'?'미정':x.day,x.slot,x.start,x.end,x.title,x.venue,x.owner,x.state,x.memo])]);
+  if(k==='program')return tsv([['날짜','시간대','시작','종료','프로그램','장소','담당·출연','상태','메모'],...[...data.program].sort((a,b)=>(a.day+(a.start||'')).localeCompare(b.day+(b.start||''))).map(x=>[x.day==='tbd'?'미정':x.day==='all'?'매일':x.day,x.slot,x.start,x.end,x.title,x.venue,x.owner,x.state,x.memo])]);
   if(k==='mascot')return tsv([['구분','활용 항목','포즈','일정','수량·규격','예산','담당·업체','상태','메모'],...data.mascot.map(x=>[x.kind,x.title,PN[x.pose]||x.pose,x.date,x.qty,+x.cost||0,x.owner,x.state,x.memo])]);
   if(k==='budget')return tsv([['구분','세부 내역','예산','집행','잔액','업체','메모'],...data.budget.map(x=>[x.cat,x.item,+x.plan||0,+x.spent||0,(+x.plan||0)-(+x.spent||0),x.vendor,x.memo])]);
 }
@@ -663,11 +692,12 @@ $('#q-b').addEventListener('input',renderBudget);
 $('#q-c').addEventListener('input',renderContacts);
 $('#q-n').addEventListener('input',renderNotes);
 $('#f-mk').addEventListener('input',renderMascot);
+['#q-d','#f-dg'].forEach(x=>$(x).addEventListener('input',renderDepts));
 $('#cfg-form').addEventListener('submit',e=>{
   e.preventDefault();
-  const n={name:$('#cfg-name').value.trim()||DEF.name,theme:$('#cfg-theme').value.trim(),start:$('#cfg-start').value,end:$('#cfg-end').value,preStart:$('#cfg-pre1').value,preEnd:$('#cfg-pre2').value,cap:Math.max(0,Math.round(+$('#cfg-cap').value||0)),mascot:$('#cfg-mas').value.trim()};
+  const n={name:$('#cfg-name').value.trim()||DEF.name,theme:$('#cfg-theme').value.trim(),start:$('#cfg-start').value,end:$('#cfg-end').value,preStart:$('#cfg-pre1').value,preEnd:$('#cfg-pre2').value,cap:Math.max(0,Math.round(+$('#cfg-cap').value||0)),mascot:$('#cfg-mas').value.trim(),concept:$('#cfg-concept').value.trim()};
   if(!n.start||!n.end||n.end<n.start){toast('폐막일이 개막일보다 앞설 수 없어요');return}
-  document.activeElement?.blur();saveCfg(n);
+  document.activeElement?.blur();saveCfg({...cfg,...n});
 });
 
 route();
