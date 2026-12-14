@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>이순신 축제 기획 도우미</title>
-<meta name="claude:search" content="지역 축제 하나를 준비하는 기획 담당자가 혼자 쓰는 업무 보드. 개막까지 남은 날짜, 분야별 할 일과 마감, 축제 기간 날짜별 프로그램 시간표, 예산 대비 집행액, 협력처 연락처, 회의 메모, 마스코트 활용 계획, 핵심 목표 지표, 협조 부서별 분담 업무를 한곳에서 기록하고 관리한다. 흰 바탕에 회색 전통 문양, 분홍·하늘·초록·노랑·갈색 색 사각형과 둥근 파스텔 카드, 남색 강조 띠를 쓴 발표 자료 같은 디자인이며, 노란 마스코트가 말풍선으로 상황을 알려 준다. 그 아래 탭으로 나뉜 화면이며, 프로젝트 관리 도구나 행사 준비 체크리스트와 비슷하다.">
+<meta name="claude:search" content="지역 축제를 준비하는 기획팀과 협력 기관이 함께 보는 업무 보드. 개막까지 남은 날짜, 분야별 할 일과 마감, 축제 기간 날짜별 프로그램 시간표, 예산 대비 집행액, 협력처 연락처, 회의 메모, 최근 변경 내역, 마스코트 활용 계획, 핵심 목표 지표, 협조 부서별 분담 업무를 한곳에서 기록하고 관리한다. 흰 바탕에 회색 전통 문양, 분홍·하늘·초록·노랑·갈색 색 사각형과 둥근 파스텔 카드, 남색 강조 띠를 쓴 발표 자료 같은 디자인이며, 노란 마스코트가 말풍선으로 상황을 알려 준다. 그 아래 탭으로 나뉜 화면이며, 프로젝트 관리 도구나 행사 준비 체크리스트와 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
@@ -180,6 +180,10 @@ footer.foot img{width:34px;height:auto}
 #toast.on{display:flex}
 #toast button{background:transparent;border:0;color:#eed04b;font-weight:800;cursor:pointer;min-height:36px}
 
+body.ro .eo,body.ro [data-act=add],body.ro .ed,body.ro [data-act=tpl],body.ro [data-act=mtpl]{display:none!important}
+body.ro .chk,body.ro .pose{pointer-events:none}
+.who{font-size:13px;color:var(--mute);grid-column:1/-1;margin-top:-6px}
+.est{display:inline-block;margin-inline-start:4px;padding:0 6px;border-radius:6px;background:#fbf5db;color:#8a6a00;font-size:12px;font-weight:800}
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .d{grid-column:1/-1}}
 @media(max-width:760px){.mas img{height:130px}.say{font-size:13px;max-width:150px}.grid2{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(2,minmax(0,1fr))}.top .pat{width:90vw;opacity:.6}}
 @media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.t{grid-column:1/-1}.brand .th{width:40px}.mas{grid-row:auto;grid-column:1/-1;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:12px}.mas img{height:96px}.mas .say{margin:0;max-width:220px}.mas .say::after{left:auto;right:-8px;bottom:50%;margin:0 0 -8px;border:8px solid transparent;border-right:0;border-left-color:var(--navy)}.mname{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.row,.prow{grid-template-columns:auto minmax(0,1fr) auto}.row .ed{grid-column:2}.prow{grid-template-columns:minmax(0,1fr) auto}.prow .time{grid-column:1/-1}.mrow{grid-template-columns:44px minmax(0,1fr) auto}.mrow img{width:44px;height:44px}.fields,.dlg{grid-template-columns:minmax(0,1fr)}}
@@ -198,6 +202,7 @@ footer.foot img{width:34px;height:auto}
       <div class="theme" id="h-theme"></div>
       <div class="date" id="h-date">2027. 4. 30.(금) – 5. 3.(월)</div>
       <div class="note" id="h-note">저장된 내용을 불러오는 중…</div>
+      <div class="eo" id="h-sync" hidden><button class="btn" data-act="sync">이 브라우저에만 저장된 변경 올리기</button></div>
     </div>
     <div class="mas"><div class="say" id="h-say">반가워요!</div><img id="h-mas" src="mascot/wave.webp" alt="축제 마스코트" width="462" height="640"><div class="mname" id="h-mname">온북이</div></div>
     <div class="stats">
@@ -225,6 +230,7 @@ footer.foot img{width:34px;height:auto}
       <div class="panel"><h3>앞으로 2주 마감</h3><ul class="list" id="home-soon"></ul></div>
       <div class="panel"><h3>분야별 진행률</h3><div class="catbars" id="home-cats"></div></div>
       <div class="panel"><h3>축제 기간 프로그램</h3><div class="catbars" id="home-prog"></div></div>
+      <div class="panel" style="grid-column:1/-1;--st:#e5f6fa;--sc:var(--cyan)"><h3>최근 변경</h3><ul class="list" id="home-recent"></ul></div>
     </div>
   </section>
 
@@ -328,10 +334,10 @@ footer.foot img{width:34px;height:auto}
           <label for="cfg-mas">마스코트 이름<input id="cfg-mas"></label>
           <label for="cfg-start">개막일<input id="cfg-start" name="start" type="date" required></label>
           <label for="cfg-end">폐막일<input id="cfg-end" name="end" type="date" required></label>
-          <div class="acts full" style="grid-column:1/-1"><button class="btn">저장</button></div>
+          <div class="acts full eo" style="grid-column:1/-1"><button class="btn">저장</button></div>
         </form>
       </div>
-      <div>
+      <div class="eo">
         <h2>기본 준비일정</h2>
         <p class="muted">기본계획 수립부터 정산까지 지역축제 준비에 흔히 쓰는 단계 32개를 개막일 기준으로 마감일을 계산해 할 일에 넣어 줘요. 일반적인 예시이니 실제 일정에 맞게 고쳐 쓰세요. 안전관리계획 제출 기한처럼 규정이 걸린 항목은 꼭 확인해 주세요.</p>
         <div class="acts"><button class="btn" id="tpl-btn" data-act="tpl">기본 준비일정 불러오기</button></div>
@@ -346,8 +352,8 @@ footer.foot img{width:34px;height:auto}
           <button class="btn ghost" data-act="copy" data-k="budget">예산 표 복사</button>
           <button class="btn ghost" data-act="copy" data-k="mascot">마스코트 계획 표 복사</button>
         </div>
-        <label for="restore" class="muted" style="display:grid;gap:6px;margin-top:20px;font-size:14px">백업 붙여 넣어 되살리기 (같은 항목은 덮어써요)<textarea id="restore" rows="4"></textarea></label>
-        <div class="acts"><button class="btn ghost" data-act="restore">되살리기</button></div>
+        <div class="eo"><label for="restore" class="muted" style="display:grid;gap:6px;margin-top:20px;font-size:14px">백업 붙여 넣어 되살리기 (같은 항목은 덮어써요)<textarea id="restore" rows="4"></textarea></label>
+        <div class="acts"><button class="btn ghost" data-act="restore">되살리기</button></div></div>
       </div>
     </div>
   </section>
@@ -389,7 +395,7 @@ const LS='fest-planner-v1';
 const WD='일월화수목금토';
 let cfg={...DEF};
 const data={tasks:[],program:[],budget:[],contacts:[],notes:[],mascot:[],kpi:[],depts:[]};
-let db=null,mode='loading',progDay=null,lastDel=null,toastT=null,editing=null;
+let usr=null,me='',ro=false,names={},nameReq=new Set(),db=null,mode='loading',progDay=null,lastDel=null,toastT=null,editing=null;
 
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -428,27 +434,29 @@ function persist(){try{localStorage.setItem(LS,JSON.stringify({cfg,data}))}catch
 function note(t){$('#h-note').textContent=t}
 
 async function save(c,it,quiet){
-  it={...it,ts:Date.now()};
+  if(ro){toast('보기 전용이에요');return}
+  it={...it,ts:Date.now(),by:me||''};
   const i=data[c].findIndex(x=>x.id===it.id);
   if(i<0)data[c].push(it);else data[c][i]=it;
   render();
-  if(mode==='db'){
+  if(isDb()){
     const{id,...b}=it;
     try{await db.collection(c).doc(id).set(b)}
-    catch(e){if(e?.code==='unavailable'){await new Promise(r=>setTimeout(r,800+Math.random()*800));try{await db.collection(c).doc(id).set(b);return}catch(e2){e=e2}}toast('저장하지 못했어요 ('+(e?.code||'오류')+')')}
+    catch(e){if(e?.code==='unavailable'){await new Promise(r=>setTimeout(r,800+Math.random()*800));try{await db.collection(c).doc(id).set(b);return}catch(e2){e=e2}}if(e?.code==='invalid_argument')setRO();toast(e?.code==='invalid_argument'?'수정 권한이 없어요':'저장하지 못했어요 ('+(e?.code||'오류')+')')}
   }else persist();
   if(!quiet)toast(NAME[c]+' 저장됨');
 }
 async function del(c,id){
+  if(ro){toast('보기 전용이에요');return}
   const it=data[c].find(x=>x.id===id);if(!it)return;
   data[c]=data[c].filter(x=>x.id!==id);render();
   lastDel={c,it};
-  if(mode==='db'){try{await db.collection(c).doc(id).delete()}catch(e){toast('삭제하지 못했어요');return}}else persist();
+  if(isDb()){try{await db.collection(c).doc(id).delete()}catch(e){toast('삭제하지 못했어요');return}}else persist();
   toast(NAME[c]+' 삭제됨',true);
 }
 async function saveCfg(n){
   cfg={...DEF,...n};render();
-  if(mode==='db'){try{await db.doc('meta/settings').set({...cfg})}catch(e){toast('설정을 저장하지 못했어요')}}else persist();
+  if(isDb()){try{await db.doc('meta/settings').set({...cfg,by:me||'',ts:Date.now()})}catch(e){toast('설정을 저장하지 못했어요')}}else persist();
   toast('축제 정보 저장됨');
 }
 
@@ -456,17 +464,54 @@ async function init(){
   render();
   const to=setTimeout(()=>{if(mode!=='ready-db')note('저장소 응답이 늦어요. 연결 상태를 확인해 주세요.')},10000);
   try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
-  if(!db){clearTimeout(to);mode='local';loadLocal();note('이 브라우저에만 저장되는 모드예요. 백업을 자주 복사해 두세요.');render();return}
+  if(!db){clearTimeout(to);mode='local';loadLocal();note('공유 저장소에 연결하지 못했어요. Claude에 로그인했는지 확인해 주세요. 지금 입력하는 내용은 이 브라우저에만 저장돼요.');render();return}
+  initUser();
   mode='db';
   const ok=new Set();
   const fail=e=>{clearTimeout(to);note('데이터를 불러오지 못했어요 ('+(e?.code||'오류')+'). 잠시 후 페이지를 다시 열어 주세요.')};
   COLLS.forEach(c=>db.collection(c).onSnapshot(s=>{
     data[c]=s.docs.map(d=>({...d.data(),id:d.id}));
     if(!s.metadata.fromCache)ok.add(c);
-    if(ok.size===COLLS.length&&mode!=='ready-db'){mode='ready-db';clearTimeout(to);note('')}
+    if(ok.size===COLLS.length&&mode!=='ready-db'){mode='ready-db';clearTimeout(to);checkLocal();note(ro?'보기 전용이에요. 수정하려면 소유자에게 편집 권한을 요청하세요.':'')}
     render();
   },fail));
   db.doc('meta/settings').onSnapshot(s=>{if(s.exists)cfg={...DEF,...s.data()};render()},()=>{});
+}
+let pend=[];
+function checkLocal(){
+  let s0=null;try{s0=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+  pend=[];
+  if(s0&&s0.data)COLLS.forEach(c=>(Array.isArray(s0.data[c])?s0.data[c]:[]).forEach(x=>{if(!x||!x.id||!x.ts)return;const d=data[c].find(y=>y.id===x.id);if(!d||(+x.ts>(+d.ts||0)))pend.push([c,x])}));
+  const b=$('#h-sync');b.hidden=!pend.length||ro;
+  if(pend.length)b.querySelector('button').textContent='이 브라우저에만 저장된 변경 '+pend.length+'건 올리기';
+}
+async function syncLocal(){
+  if(ro||!pend.length)return;
+  const a=pend;pend=[];$('#h-sync').hidden=true;
+  for(const[c,x]of a){const it={};F[c].forEach(f=>{it[f.k]=x[f.k]??(f.t==='num'?0:'')});it.id=x.id;await save(c,it,true)}
+  try{localStorage.removeItem(LS)}catch(e){}
+  toast(a.length+'건을 공유 저장소에 올렸어요');
+}
+function setRO(){ro=true;document.body.classList.add('ro');note('보기 전용이에요. 수정하려면 소유자에게 편집 권한을 요청하세요.')}
+async function initUser(){
+  try{usr=await window.claude.use('user')}catch(e){usr=null}
+  if(!usr)return;
+  try{me=(await usr.id())||''}catch(e){}
+  try{if((await usr.can('data.write'))===false)setRO()}catch(e){}
+  renderRecent();
+}
+function who(id){
+  if(!id)return'';
+  if(id in names)return names[id];
+  if(usr&&!nameReq.has(id)){nameReq.add(id);usr.profiles([id]).then(ps=>{names[id]=ps?.[id]?.name||'';renderRecent()}).catch(()=>{names[id]=''})}
+  return'';
+}
+const ft=t=>{const d=new Date(t);return (d.getMonth()+1)+'.'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const ttl=x=>x.title||x.name||x.item||x.dept||'';
+function renderRecent(){
+  const a=[];COLLS.forEach(c=>data[c].forEach(x=>{if(x.ts)a.push([c,x])}));
+  a.sort((x,y)=>y[1].ts-x[1].ts);
+  $('#home-recent').innerHTML=a.length?a.slice(0,8).map(([c,x])=>{const n=who(x.by);return `<li class="row" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="tag">${esc(NAME[c])}</span><div><b>${esc(ttl(x))}</b></div><small>${n?esc(n)+' · ':''}${esc(ft(x.ts))}</small></li>`}).join(''):'<li class="muted" style="padding:12px 0">아직 변경 내역이 없어요.</li>';
 }
 const isDb=()=>mode==='db'||mode==='ready-db';
 const ready=()=>mode==='local'||mode==='ready-db';
@@ -475,7 +520,7 @@ const ready=()=>mode==='local'||mode==='ready-db';
 function taskRow(x){
   const t=today(),dl=x.due?diff(t,x.due):null,done=x.status==='done',late=!done&&dl!==null&&dl<0;
   const when=dl===null?'':dl===0?'오늘':dl>0?dl+'일 남음':(-dl)+'일 지남';
-  return `<li class="row${done?' done':''}"><button class="chk" data-act="toggle" data-id="${esc(x.id)}" aria-label="${esc(x.title)} 완료 표시" aria-pressed="${done}"></button><div><b>${esc(x.title)}</b><small><span class="tag">${esc(x.cat)}</span>${x.owner?' · '+esc(x.owner):''}${x.status==='doing'?' · <em>진행 중</em>':''}</small></div><div class="due${late?' late':''}">${x.due?esc(fd(x.due))+'<small>'+(done?'완료':when)+'</small>':''}</div><button class="ed" data-act="edit" data-c="tasks" data-id="${esc(x.id)}">수정</button></li>`;
+  return `<li class="row${done?' done':''}"><button class="chk" data-act="toggle" data-id="${esc(x.id)}" aria-label="${esc(x.title)} 완료 표시" aria-pressed="${done}"></button><div><b>${esc(x.title)}</b><small><span class="tag">${esc(x.cat)}</span>${x.owner?' · '+esc(x.owner):''}${x.status==='doing'?' · <em>진행 중</em>':''}</small></div><div class="due${late?' late':''}">${x.due?esc(fd(x.due))+(String(x.memo||'').includes('임의')?'<span class="est">추정</span>':'')+'<small>'+(done?'완료':when)+'</small>':''}</div><button class="ed" data-act="edit" data-c="tasks" data-id="${esc(x.id)}">수정</button></li>`;
 }
 const byDue=(a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||String(a.title).localeCompare(String(b.title));
 const emptyBox=(msg,c,label)=>`<div class="empty"><img src="mascot/sit-wave.webp" alt="" width="531" height="640">${msg}${c?`<br><button class="btn" data-act="add" data-c="${c}">${label}</button>`:''}</div>`;
@@ -616,7 +661,7 @@ function renderSetup(){
   document.querySelectorAll('[data-act=tpl]').forEach(b=>b.disabled=!ready());
 }
 
-function render(){renderHero();renderHome();renderTasks();renderProgram();renderBudget();renderContacts();renderNotes();renderMascot();renderKpi();renderDepts();renderSetup()}
+function render(){renderRecent();renderHero();renderHome();renderTasks();renderProgram();renderBudget();renderContacts();renderNotes();renderMascot();renderKpi();renderDepts();renderSetup()}
 
 /* ---------- routing ---------- */
 const VIEWS=['home','goals','tasks','program','budget','depts','contacts','mascot','notes','setup'];
@@ -633,7 +678,8 @@ function openForm(c,id,pre){
   const it=id?data[c].find(x=>x.id===id):null;
   const v=it?{...it}:c==='program'?{day:progDay,state:'미정'}:c==='notes'?{date:today()}:c==='tasks'?{status:'todo',cat:$('#f-cat').value||CATS[0]}:c==='depts'?{grp:'프로그램 진행',state:'협의 전'}:c==='kpi'?{dir:'up',order:data.kpi.length+1}:c==='mascot'?{state:'아이디어',kind:$('#f-mk').value||MK[0],pose:'wave',...(pre||{})}:{};
   editing={c,id:it?.id||null};
-  frm.innerHTML=`<h3>${NAME[c]} ${it?'수정':'추가'}</h3>`+F[c].map(f=>{
+  const wn=it?.ts?(who(it.by)?who(it.by)+' · ':'')+ft(it.ts):'';
+  frm.innerHTML=`<h3>${NAME[c]} ${it?'수정':'추가'}</h3>`+(wn?`<div class="who">마지막 수정 ${esc(wn)}</div>`:'')+F[c].map(f=>{
     const val=v[f.k]??'',fid='f-'+c+'-'+f.k;let inp;
     if(f.t==='sel'){const o=typeof f.o==='function'?f.o():f.o;if(val&&!o.includes(val))o.unshift(val);inp=`<select id="${fid}" name="${f.k}">${o.map(x=>`<option value="${esc(x)}"${x===val?' selected':''}>${esc(f.lab?f.lab(x):x)}</option>`).join('')}</select>`}
     else if(f.t==='area')inp=`<textarea id="${fid}" name="${f.k}" rows="4">${esc(val)}</textarea>`;
@@ -724,6 +770,7 @@ document.addEventListener('click',e=>{
   else if(a==='restore')restore();
   else if(a==='tpl')loadTpl();
   else if(a==='mtpl')loadMTpl();
+  else if(a==='sync')syncLocal();
   else if(a==='pose')openForm('mascot',null,{pose:b.dataset.p});
 });
 ['#q-t','#f-cat','#f-st'].forEach(s=>$(s).addEventListener('input',renderTasks));
