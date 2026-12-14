@@ -268,6 +268,9 @@ body.ro .zone{cursor:default}
 .w-objs{margin:10px 0}
 .hsec{grid-column:1/-1;margin-bottom:16px;min-width:0}.hsec>h3{margin-top:0}
 .tap[data-act]{cursor:pointer}
+.w-now:not(.all) span:nth-of-type(n+4){display:none}.wn-more{border:0;background:#f4f3f7;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer}
+.note-item p.clamp{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.nt-more{border:0;background:none;color:var(--mag);font-weight:800;padding:0;cursor:pointer;font-size:14px}
+@media(max-width:600px){.top .wrap{padding-top:16px;padding-bottom:18px}.brand{margin-top:10px}.brand .bi{width:min(280px,78vw)}.theme{font-size:15px;margin-top:8px}.date{font-size:14px}.note{font-size:12.5px}.note:empty{display:none}.mas img{height:72px}.mas .say{font-size:12.5px;padding:6px 12px}.tabs a{padding:7px 13px;font-size:14px}}
 .panel.hsec{background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(44,47,90,.05);padding:20px 22px}.hsec>h3{font-size:20px;margin:0 0 14px}
 #v-home .crumb{margin-bottom:16px}
 .more-l{display:inline-block;margin-top:10px;font-weight:800;color:var(--mag);text-decoration:none;font-size:14px}
@@ -1078,6 +1081,11 @@ function build3(){
     else if(!k&&L>3){for(let s=1.2;s<L-1.2&&dash.count<5000;s+=2.4){const f=s/L;put(dash,x1+(x2-x1)*f,.13,z1+(z2-z1)*f,ang,.9,.02,.12)}}});
   GN.forEach((n,i)=>{const ks=GE.filter(e=>e[0]===i||e[1]===i).map(e=>e[2]),k=ks.includes(1)?1:ks.includes(3)?3:ks.includes(2)?2:0,r=RW(k)/20;const[x,z]=P3(...n);put(jn[k],x,.061+(k===1?.004:k===3?.002:0),z,0,r,.12,r)});
   Object.values(seg).concat(Object.values(jn),[dash,dy]).forEach(im=>im.instanceMatrix.needsUpdate=true);
+  // 횡단보도
+  {const deg=GN.map(()=>[]);GE.forEach(e=>{deg[e[0]].push(e);deg[e[1]].push(e)});const zc=IM(box,line,2400);
+    GN.forEach((n,i)=>{if(deg[i].length<3||!deg[i].some(e=>e[2]===3))return;const[x0,z0]=P3(...n),mx=Math.max(...deg[i].map(e=>RW(e[2])))/20+.9;
+      deg[i].forEach(([a,b,k])=>{if(k===1||k===2)return;const j=a===i?b:a,[x1,z1]=P3(...GN[j]),L=Math.hypot(x1-x0,z1-z0);if(L<mx*2+1.5)return;const ux=(x1-x0)/L,uz=(z1-z0)/L,cx=x0+ux*mx,cz=z0+uz*mx,ang=-Math.atan2(uz,ux),wd=RW(k)/10;
+        for(let o=-wd/2+.35;o<wd/2-.2;o+=.62){if(zc.count<2400)put(zc,cx-uz*o,.14,cz+ux*o,ang,1.3,.02,.3)}})});zc.instanceMatrix.needsUpdate=true}
   {const[x,z]=P3(25,378);const rb=new T.Mesh(new T.CylinderGeometry(3.4,3.4,.14,28),asph2);rb.position.set(x,.07,z);G.add(rb);const isl2=new T.Mesh(new T.CylinderGeometry(1.8,1.9,.5,24),new T.MeshLambertMaterial({color:0x6fb35a}));isl2.position.set(x,.25,z);G.add(isl2)}
   // 공원·잔디
   const CLW=q=>q.map(([x,y])=>[Math.max(WB[0],Math.min(WB[2],x)),Math.max(WB[1],Math.min(WB[3],y))]);GRN.forEach(q=>shp(CLW(q),.1,grass));
@@ -1124,10 +1132,13 @@ function build3(){
     dm.position.y=H+.18;dm.scale.set(w/10+.3,.36,hh/10+.3);dm.updateMatrix();roofs.setMatrixAt(i,dm.matrix);roofs.setColorAt(i,cc.set(roofC[ci]))});
   walls.instanceColor.needsUpdate=roofs.instanceColor.needsUpdate=true;G.add(walls,roofs);X.hs={bl:L.bl,walls,roofs,wa:walls.instanceMatrix.array.slice(),ra:roofs.instanceMatrix.array.slice()};
   // 나무
-  const trunk=new T.InstancedMesh(new T.CylinderGeometry(.2,.28,1.3,6),new T.MeshLambertMaterial({color:0x7a5230}),700),ball=new T.InstancedMesh(new T.IcosahedronGeometry(1.2,0),new T.MeshLambertMaterial({color:0x4fae52,flatShading:true}),700),pine=new T.InstancedMesh(new T.ConeGeometry(1.1,3,7),new T.MeshLambertMaterial({color:0x2f8044,flatShading:true}),700);
+  const trunk=new T.InstancedMesh(new T.CylinderGeometry(.2,.28,1.3,6),new T.MeshLambertMaterial({color:0x7a5230}),1000),ball=new T.InstancedMesh(new T.IcosahedronGeometry(1.2,0),new T.MeshLambertMaterial({color:0x4fae52,flatShading:true}),1000),pine=new T.InstancedMesh(new T.ConeGeometry(1.1,3,7),new T.MeshLambertMaterial({color:0x2f8044,flatShading:true}),1000);
   [trunk,ball,pine].forEach(i=>{i.castShadow=true;i.count=0});
   const tree=(x,z,p,s)=>{dm.position.set(x,.65*s,z);dm.scale.setScalar(s);dm.rotation.set(0,0,0);dm.updateMatrix();trunk.setMatrixAt(trunk.count++,dm.matrix);dm.position.set(x,(p?2.5:2.1)*s,z);dm.rotation.y=x*7;dm.updateMatrix();(p?pine:ball).setMatrixAt((p?pine:ball).count++,dm.matrix)};
   L.tr.forEach(([x,y,p])=>{const[a,b]=P3(x,y);tree(a,b,p,.8+((x*13+y)%10)/25)});
+  // 가로수 (큰길)
+  GE.forEach(([a,b,k])=>{if(k!==3)return;const[x1,z1]=P3(...GN[a]),[x2,z2]=P3(...GN[b]),L=Math.hypot(x2-x1,z2-z1);if(L<8)return;const ux=(x2-x1)/L,uz=(z2-z1)/L,o=RW(k)/20+.55;
+    for(let s2=3.5;s2<L-3.5;s2+=5.5)[-1,1].forEach(sg=>{const x=x1+ux*s2-uz*o*sg,z=z1+uz*s2+ux*o*sg,px=x*10+700,py=z*10+410.5;if(RAIL.some((q,i)=>i&&segD(px,py,RAIL[i-1],q)<36)||[ST_P,PLZ].some(q=>inPoly(px,py,q))||trunk.count>=990)return;tree(x,z,false,.5)})});
   for(let x=WX-WWd/2;x<=WX+WWd/2;x+=7)[WZ-WHd/2-1.5,WZ+WHd/2+1.5].forEach((z,i)=>tree(x+(i?3:0),z,Math.round(x/7+i)%2===0,.75));for(let z=WZ-WHd/2;z<=WZ+WHd/2;z+=7)[WX-WWd/2-1.5,WX+WWd/2+1.5].forEach((x,i)=>tree(x,z+(i?3:0),Math.round(z/7+i)%2!==0,.75));
   G.add(trunk,ball,pine);
   // 가로등·깃발 (문화의거리)
@@ -1170,7 +1181,7 @@ function wTime(force){
   const key=W.day+t+live.map(x=>x.id).join();
   if(force||key!==W.lk){W.lk=key;
     $('#w-tlab').textContent=live.length?'진행 중 '+live.length+'개':'쉬는 시간';
-    $('#w-now').innerHTML=`<b>${esc(fd(W.day))} ${hm(t)} 진행 중</b>`+(live.length?live.map(x=>{const sp=W.tents.find(o=>o.live.includes(x));return `<span>${esc(x.title)} <em>· ${esc(sp?sp.sp.name:venShort(x.venue))}</em></span>`}).join(''):'<em>이 시간에는 진행 중인 프로그램이 없어요.</em>');
+    $('#w-now').innerHTML=`<b>${esc(fd(W.day))} ${hm(t)} 진행 중</b>`+(live.length?live.map(x=>{const sp=W.tents.find(o=>o.live.includes(x));return `<span>${esc(x.title)} <em>· ${esc(sp?sp.sp.name:venShort(x.venue))}</em></span>`}).join('')+(live.length>3?`<button type="button" class="wn-more" data-act="wnmore">${$('#w-now').classList.contains('all')?'접기':'외 '+(live.length-3)+'개 더'}</button>`:''):'<em>이 시간에는 진행 중인 프로그램이 없어요.</em>');
     W.tents.filter(o=>o.scr).forEach(o=>{const mt=o.scr.material[4],nt=screenT(o.live[0]?.title);mt.map.dispose();mt.map=nt;mt.needsUpdate=true});
     const hr=t/60,crowd=hr<10?10:hr<12?20:hr<14?28:hr<17?34:hr<19?40:hr<21.5?48:hr<22.5?26:10;W.ppl.forEach((p,i)=>p.on=i<crowd)}
   const nk=t>=1140?Math.min(1,.45+(t-1140)/60*.55):t>=1050?(t-1050)/90*.45:t<570?.3:0;
@@ -1275,7 +1286,7 @@ function renderNotes(){
   const q=$('#q-n').value.trim().toLowerCase();
   const a=data.notes.filter(x=>has(x,q)).sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||(y.ts||0)-(x.ts||0));
   $('#n-list').innerHTML=!data.notes.length?emptyBox('회의 결과, 결정 사항, 전화 통화 내용을 날짜별로 남겨 두세요.','notes','메모 쓰기'):!a.length?'<div class="empty">검색 결과가 없어요.</div>':
-  a.map(x=>`<article class="note-item"><header><h3 style="margin:0">${esc(x.title)}</h3><button class="ed" data-act="edit" data-c="notes" data-id="${esc(x.id)}">수정</button></header><small class="muted">${x.date?esc(fdl(x.date)):''}</small><p>${esc(x.body)}</p></article>`).join('');
+  a.map(x=>`<article class="note-item"><header><h3 style="margin:0">${esc(x.title)}</h3><button class="ed" data-act="edit" data-c="notes" data-id="${esc(x.id)}">수정</button></header><small class="muted">${x.date?esc(fdl(x.date)):''}</small><p class="clamp">${esc(x.body)}</p>${String(x.body||'').split('\n').length>6||String(x.body||'').length>320?'<button type="button" class="nt-more" data-act="ntmore">펼치기</button>':''}</article>`).join('');
 }
 
 function renderMascot(){
@@ -1437,6 +1448,8 @@ document.addEventListener('click',e=>{
   else if(a==='tadd'){if(!ro)openForm('program',null,JSON.parse(b.dataset.pre||'{}'))}
   else if(a==='tta'){ttA=b.dataset.a;renderGrid()}
   else if(a==='ttd'){ttD=b.dataset.d;renderGrid()}
+  else if(a==='ntmore'){const pp=b.previousElementSibling;pp.classList.toggle('clamp');b.textContent=pp.classList.contains('clamp')?'펼치기':'접기'}
+  else if(a==='wnmore'){$('#w-now').classList.toggle('all');b.textContent=$('#w-now').classList.contains('all')?'접기':'더 보기'}
   else if(a==='mmode'){mmode=b.dataset.v;placing=false;renderMap();wLoop()}
   else if(a==='wday'){W.day=b.dataset.d;document.querySelectorAll('#w-days button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===W.day));wTime()}
   else if(a==='wplay'){W.play=!W.play;b.textContent=W.play?'❚❚':'▶';b.setAttribute('aria-label',W.play?'멈추기':'시간 흐르게 하기')}
