@@ -114,6 +114,33 @@ ul.list{list-style:none;margin:0;padding:0}
 .cb span:last-child{text-align:end;color:var(--mute);font-weight:500}
 .cb .bar{background:rgba(255,255,255,.9)}
 
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--soft);margin-bottom:16px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 18px;font-weight:800;color:var(--txt);cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.tt-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+.tt{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;table-layout:fixed}
+.tt th,.tt td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:center}
+.tt thead th{background:var(--navy);color:#fff;font-weight:800;padding:10px 6px}
+.tt .area{writing-mode:vertical-rl;font-weight:900;color:var(--ink);letter-spacing:2px;padding:6px 2px}
+.tt .a0{background:#fbf5db}.tt .a1{background:#e5f5ec}.tt .a2{background:#fae9f2}.tt .a9{background:var(--soft)}
+.tt .ven{font-weight:800;color:var(--ink);background:#fff;font-size:13px;vertical-align:middle;word-break:keep-all}
+.tt .pre{background:#fdf6dc}
+.tt .every{background:#fffbea}
+.tt td.empty-c{background:#fafafc}
+.ti{display:block;width:100%;border:0;background:none;padding:4px 2px;border-radius:8px;cursor:pointer;color:var(--txt);font:inherit;line-height:1.35}
+.ti:hover{background:var(--st)}
+.ti b{font-weight:800;color:var(--ink)}.ti i{font-style:normal;color:var(--cyan);font-weight:700;font-size:12.5px;display:block}
+.ti .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle;background:var(--gray)}
+.ti .s-확정{background:var(--grn)}.ti .s-조율중{background:var(--cyan)}
+body.ro .ti{cursor:default}
+.map{margin:0 0 18px}.map img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.map figcaption{color:var(--mute);font-size:13px;margin-top:6px}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.zone{background:var(--st);border-radius:16px;padding:14px 16px}
+.zone h4{margin:0 0 2px;font-size:16px;font-weight:900;color:var(--ink);display:flex;gap:8px;align-items:center}
+.zone h4 span{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,.15)}
+.zone p{margin:0;color:var(--txt);font-size:14px}
+.zone ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--txt)}
 .days{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
 .days button{flex:none;min-height:56px;padding:6px 16px;border-radius:14px;border:0;background:var(--st);cursor:pointer;text-align:start;font-weight:800;color:var(--ink)}
 .days button small{display:block;color:var(--mute);font-size:13px;font-weight:500}
@@ -259,9 +286,17 @@ body.ro .chk,body.ro .pose{pointer-events:none}
   <section id="v-program" data-c="y" hidden>
     <div class="crumb"><i></i><i></i><i></i><i class=on></i><i></i><b>04</b>축제 프로그램</div>
     <h2>축제 기간 프로그램</h2>
+    <div class="seg" id="pv"><button type="button" data-act="pv" data-v="grid">시간표</button><button type="button" data-act="pv" data-v="list">날짜별 목록</button><button type="button" data-act="pv" data-v="map">행사장 구역도</button></div>
+    <div id="pv-grid"><p class="muted" style="margin:0 0 10px">칸을 누르면 바로 고칠 수 있어요. 노란 칸은 매일 운영이에요.</p><div class="tt-wrap"><table class="tt" id="tt"></table></div></div>
+    <div id="pv-map" hidden>
+      <figure class="map"><a href="mascot/map.webp" target="_blank" rel="noopener"><img src="mascot/map.webp" alt="온양온천역 일원 행사장 구역도(안): 주무대, 체험부스·기업홍보존, 푸드트럭, 취식존, 푸드텐트·병영체험존, 관광홍보관, 농특산물 판매, 팝업마이크, 이벤트광장" width="1454" height="941"></a><figcaption>행사장 구역도(안) · 온양온천역 일원 — 그림을 누르면 크게 볼 수 있어요</figcaption></figure>
+      <div class="zones" id="zones"></div>
+    </div>
+    <div id="pv-list" hidden>
     <div class="days" id="days"></div>
     <div class="tool"><span class="muted" id="prog-sum"></span><span style="flex:1"></span><button class="btn" data-act="add" data-c="program">프로그램 추가</button></div>
     <ul class="list" id="prog-list"></ul>
+    </div>
   </section>
 
   <section id="v-budget" data-c="b" hidden>
@@ -395,7 +430,7 @@ const LS='fest-planner-v1';
 const WD='일월화수목금토';
 let cfg={...DEF};
 const data={tasks:[],program:[],budget:[],contacts:[],notes:[],mascot:[],kpi:[],depts:[]};
-let usr=null,me='',ro=false,names={},nameReq=new Set(),db=null,mode='loading',progDay=null,lastDel=null,toastT=null,editing=null;
+let usr=null,me='',ro=false,names={},nameReq=new Set(),db=null,mode='loading',progDay=null,pv='grid',lastDel=null,toastT=null,editing=null;
 
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -582,7 +617,45 @@ function renderTasks(){
   $('#task-list').innerHTML=Object.keys(g).map(k=>`<div class="grp">${k==='none'?'마감일 없음':esc(k.slice(0,4)+'년 '+(+k.slice(5))+'월')} · ${g[k].length}건</div><ul class="list">${g[k].map(taskRow).join('')}</ul>`).join('');
 }
 
+
+const AREAS=[{n:'온양온천역',c:'a0',m:/온양온천|전통시장|주무대|역 /},{n:'곡교천',c:'a1',m:/곡교천|여해나루/},{n:'현충사',c:'a2',m:/현충사/}];
+const ZONES=[
+ ['주무대','#e5f5ec','개·폐막식, 군악대·프린지 공연, 일대기 행렬, 국제민족무용축제, 학익진 댄스대첩 등',/주무대/],
+ ['체험부스 / 기업홍보존','#fbe3d3','상점런 미션런, 체험프로그램, 아산 테크니움 428(기업홍보관)',/테크니움|미션런/],
+ ['A 푸드트럭','#fbe3d3','시민로 쪽 푸드트럭 존 · 옆에 화장실',/푸드트럭/],
+ ['B 취식존','#e5f5ec','문화의거리 중앙 취식 공간',/취식/],
+ ['C 푸드텐트(조리) / 병영체험존','#fbe3d3','충효의 밥상 · 떡 페스티벌, 병영체험 · 동쪽 끝 화장실',/밥상|병영/],
+ ['관광홍보관 · 대기실','#fde7b0','역 하부 — 관광홍보관, 출연진 대기실',/관광홍보관/],
+ ['농특산물 판매','#dde5f3','역 하부 — 농특산물 판매, 푸드존',/농특산물/],
+ ['팝업마이크','#fdf1c4','팝업마이크 버스킹',/버스킹|팝업마이크/],
+ ['이벤트광장 (상시 운영)','#dde5f3','온양온천시장 고객지원센터 앞 — 팝업이벤트',/팝업이벤트/]];
+function areaOf(v){v=v||'';const i=AREAS.findIndex(a=>a.m.test(v));return i<0?9:i}
+function venShort(v){return String(v||'장소 미정').replace(/^(곡교천|현충사)\s*/,'').replace(/^온양온천역\s*/,'역 ').replace(/^온양온천\s*/,'').replace(/[()]/g,'').trim()||'일원'}
+function ti(x){const t=x.start?x.start+(x.end?'~'+x.end:''):'';return `<button type="button" class="ti" data-act="tedit" data-id="${esc(x.id)}" title="${esc(x.state||'미정')}${x.memo?' · '+esc(x.memo):''}">${t?`<i>${esc(t)}</i>`:''}<span class="dot s-${esc(x.state||'미정')}"></span><b>${esc(x.title)}</b></button>`}
+function renderGrid(){
+  const fest=days(),P=data.program,sk=x=>(x.start||'99')+x.title;
+  const pre=P.filter(x=>x.day&&x.day!=='all'&&!fest.includes(x.day)).sort((a,b)=>(a.day==='tbd'?'0':a.day).localeCompare(b.day==='tbd'?'0':b.day));
+  let h=`<colgroup><col style="width:36px"><col style="width:96px">${fest.map(()=>'<col>').join('')}</colgroup><thead><tr><th colspan="2">구분</th>${fest.map(d=>`<th>${esc(fd(d))}</th>`).join('')}</tr></thead><tbody>`;
+  if(pre.length)h+=`<tr><th colspan="2" class="ven pre">사전행사</th><td colspan="${fest.length}" class="pre"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:2px">${pre.map(x=>{const y={...x};if(x.day!=='tbd')y.start=fd(x.day)+(x.start?' '+x.start:''),y.end='';return ti(y)}).join('')}</div></td></tr>`;
+  const ven={};P.filter(x=>x.day==='all'||fest.includes(x.day)).forEach(x=>{const k=x.venue||'장소 미정';(ven[k]=ven[k]||[]).push(x)});
+  [0,1,2,9].forEach(ai=>{
+    const vs=Object.keys(ven).filter(v=>areaOf(v)===ai).sort((a,b)=>/주무대/.test(a)-/주무대/.test(b)||a.localeCompare(b));
+    if(!vs.length)return;
+    const rows=[];vs.forEach(v=>{const all=ven[v].filter(x=>x.day==='all').sort((a,b)=>sk(a).localeCompare(sk(b))),dd=ven[v].filter(x=>x.day!=='all');
+      all.forEach((x,i)=>rows.push({v,n:0,html:`<td colspan="${fest.length}" class="every">${ti(x)}</td>`}));
+      if(dd.length)rows.push({v,html:fest.map(d=>{const a=dd.filter(x=>x.day===d).sort((a,b)=>sk(a).localeCompare(sk(b)));return a.length?`<td>${a.map(ti).join('')}</td>`:'<td class="empty-c"></td>'}).join('')})});
+    const A=AREAS[ai]||{n:'기타',c:'a9'};
+    rows.forEach((r,i)=>{const first=i===0,vfirst=i===0||rows[i-1].v!==r.v,span=rows.filter(q=>q.v===r.v).length;
+      h+=`<tr>${first?`<th rowspan="${rows.length}" class="area ${A.c}">${esc(A.n)}</th>`:''}${vfirst?`<th rowspan="${span}" class="ven">${esc(venShort(r.v))}</th>`:''}${r.html}</tr>`});
+  });
+  $('#tt').innerHTML=h+'</tbody>';
+}
+function renderZones(){
+  $('#zones').innerHTML=ZONES.map(([n,c,d,re])=>{const a=data.program.filter(x=>re.test(x.title+' '+(x.venue||'')));return `<div class="zone"><h4><span style="background:${c}"></span>${esc(n)}</h4><p>${esc(d)}</p>${a.length?`<ul>${a.slice(0,6).map(x=>`<li>${esc(x.day==='all'?'매일':fd(x.day))}${x.start?' '+esc(x.start):''} · ${esc(x.title)}</li>`).join('')}${a.length>6?`<li>외 ${a.length-6}건</li>`:''}</ul>`:''}</div>`}).join('');
+}
 function renderProgram(){
+  document.querySelectorAll('#pv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===pv));['grid','list','map'].forEach(v=>$('#pv-'+v).hidden=v!==pv);
+  if(pv==='grid')renderGrid();if(pv==='map')renderZones();
   const fest=days(),pre=[...new Set(data.program.map(x=>x.day).filter(d=>d&&d!=='all'&&d!=='tbd'&&!fest.includes(d)))].sort();
   const ds=[...pre.filter(d=>d<cfg.start),...fest,...pre.filter(d=>d>cfg.end),'all','tbd'];if(!ds.includes(progDay))progDay=fest[0];
   const sk=x=>x.start||['99','09:00','12:00','17:00','20:00','05:00'][SLOTS.indexOf(x.slot)]||'99';
@@ -766,6 +839,8 @@ document.addEventListener('click',e=>{
   else if(a==='del'&&editing){const{c,id}=editing;dlg.close();del(c,id)}
   else if(a==='toggle'){const x=data.tasks.find(t=>t.id===b.dataset.id);if(x)save('tasks',{...x,status:x.status==='done'?'todo':'done'},true)}
   else if(a==='day'){progDay=b.dataset.d;renderProgram()}
+  else if(a==='tedit'){if(!ro)openForm('program',b.dataset.id)}
+  else if(a==='pv'){pv=b.dataset.v;renderProgram()}
   else if(a==='copy')copy(b.dataset.k);
   else if(a==='restore')restore();
   else if(a==='tpl')loadTpl();
