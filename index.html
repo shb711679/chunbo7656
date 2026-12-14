@@ -133,8 +133,28 @@ ul.list{list-style:none;margin:0;padding:0}
 .ti .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle;background:var(--gray)}
 .ti .s-확정{background:var(--grn)}.ti .s-조율중{background:var(--cyan)}
 body.ro .ti{cursor:default}
-.map{margin:0 0 18px}.map img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
-.map figcaption{color:var(--mute);font-size:13px;margin-top:6px}
+.tt td.slot{position:relative;min-height:34px}
+.tt th.hr{background:var(--soft);font-variant-numeric:tabular-nums;color:var(--ink);font-weight:800;vertical-align:middle}
+.tt .ti small{display:block;color:var(--mute);font-size:12px;font-weight:500}
+.plus{display:block;width:100%;min-height:26px;border:1px dashed transparent;border-radius:8px;background:none;color:transparent;cursor:pointer;font-weight:800}
+td:hover>.plus,.plus:focus-visible{border-color:var(--gray);color:var(--mute)}
+@media (hover:none){.plus{color:#c3c5d0}}
+body.ro .plus{display:none}
+.mapbox{overflow:auto;border:1px solid var(--line);border-radius:14px}
+.mapin{position:relative;min-width:900px;user-select:none;-webkit-user-select:none}
+.mapin img{display:block;width:100%;height:auto}
+.mapin.placing{cursor:crosshair}.mapin.placing img{opacity:.75}
+.spot{position:absolute;transform:translate(-14px,-14px);display:flex;align-items:flex-start;gap:4px;touch-action:none;z-index:1}
+.spot:hover,.spot.drag{z-index:3}
+.spot .pin{width:28px;height:28px;border-radius:50%;background:var(--pc,var(--mag));color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer;flex:none;padding:0}
+body:not(.ro) .spot .pin{cursor:grab}
+.spot .lab{background:rgba(255,255,255,.95);border:2px solid var(--pc,var(--mag));border-radius:8px;padding:2px 7px;font-size:12px;line-height:1.35;max-width:190px;box-shadow:0 1px 4px rgba(0,0,0,.2);pointer-events:none}
+.spot .lab b{display:block;font-weight:900;color:var(--ink);font-size:12.5px}
+.spot .lab span{display:block;color:var(--txt)}
+.mapin.nolab .lab span{display:none}
+.zone{cursor:pointer;border:0;text-align:start;font:inherit;color:inherit}
+.zone h4 .n{width:24px;height:24px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900;border:0}
+body.ro .zone{cursor:default}
 .zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .zone{background:var(--st);border-radius:16px;padding:14px 16px}
 .zone h4{margin:0 0 2px;font-size:16px;font-weight:900;color:var(--ink);display:flex;gap:8px;align-items:center}
@@ -287,9 +307,20 @@ body.ro .chk,body.ro .pose{pointer-events:none}
     <div class="crumb"><i></i><i></i><i></i><i class=on></i><i></i><b>04</b>축제 프로그램</div>
     <h2>축제 기간 프로그램</h2>
     <div class="seg" id="pv"><button type="button" data-act="pv" data-v="grid">시간표</button><button type="button" data-act="pv" data-v="list">날짜별 목록</button><button type="button" data-act="pv" data-v="map">행사장 구역도</button></div>
-    <div id="pv-grid"><p class="muted" style="margin:0 0 10px">칸을 누르면 바로 고칠 수 있어요. 노란 칸은 매일 운영이에요.</p><div class="tt-wrap"><table class="tt" id="tt"></table></div></div>
+    <div id="pv-grid">
+      <div class="days" id="tt-area"></div>
+      <p class="muted" style="margin:0 0 10px" id="tt-hint"></p>
+      <div class="tt-wrap"><table class="tt" id="tt"></table></div>
+    </div>
     <div id="pv-map" hidden>
-      <figure class="map"><a href="mascot/map.webp" target="_blank" rel="noopener"><img src="mascot/map.webp" alt="온양온천역 일원 행사장 구역도(안): 주무대, 체험부스·기업홍보존, 푸드트럭, 취식존, 푸드텐트·병영체험존, 관광홍보관, 농특산물 판매, 팝업마이크, 이벤트광장" width="1454" height="941"></a><figcaption>행사장 구역도(안) · 온양온천역 일원 — 그림을 누르면 크게 볼 수 있어요</figcaption></figure>
+      <div class="days" id="map-tabs"></div>
+      <div class="tool"><span class="muted" id="map-hint">스팟을 누르면 이름과 프로그램을 고칠 수 있어요. 끌어서 옮길 수도 있어요.</span><span style="flex:1"></span>
+        <button class="btn ghost eo" data-act="maplab" id="map-lab">프로그램명 숨기기</button>
+        <button class="btn ghost eo" data-act="mapedit" id="map-edit">배치도 그림 바꾸기</button>
+        <button class="btn ghost eo" data-act="mapadd" id="map-add">배치도 추가</button>
+        <button class="btn eo" data-act="spotadd" id="spot-add">스팟 추가</button></div>
+      <div class="mapbox"><div class="mapin" id="mapin"><img id="map-img" alt="" src="mascot/map.webp"><div id="spots"></div></div></div>
+      <p class="muted" style="font-size:13px;margin:6px 0 16px">배치도는 옆으로 밀어서 볼 수 있어요.</p>
       <div class="zones" id="zones"></div>
     </div>
     <div id="pv-list" hidden>
@@ -407,7 +438,9 @@ const CATS=['총괄','프로그램','홍보','안전','수용태세','친환경'
 const BCATS=['행사운영','공연·출연료','무대·시설','홍보','안전·의료','체험·부스','인건비·자원봉사','기타'];
 const ST={todo:'예정',doing:'진행 중',done:'완료'};
 const PST=['미정','조율중','확정'];
-const COLLS=['tasks','program','budget','contacts','notes','mascot','kpi','depts'];
+const COLLS=['tasks','program','budget','contacts','notes','mascot','kpi','depts','maps','spots'];
+const ARS=['온양온천역','곡교천','현충사','기타'];
+const PCOL={'분홍':'#d52f86','파랑':'#0d8fb0','초록':'#2f9a5e','노랑':'#c99a00','갈색':'#8c6d3d','남색':'#2c2f5a','주황':'#e2672b'};
 const DST=['협의 전','협의 중','확정'];
 const SLOTS=['','오전','오후','저녁','야간','종일'];
 const MK=['굿즈','포토존','인형탈·조형물','SNS·온라인','홍보물','현장 안내','기타'];
@@ -429,8 +462,8 @@ const DEF={name:'제66회 아산 성웅 이순신 축제',theme:'다시 이순�
 const LS='fest-planner-v1';
 const WD='일월화수목금토';
 let cfg={...DEF};
-const data={tasks:[],program:[],budget:[],contacts:[],notes:[],mascot:[],kpi:[],depts:[]};
-let usr=null,me='',ro=false,names={},nameReq=new Set(),db=null,mode='loading',progDay=null,pv='grid',lastDel=null,toastT=null,editing=null;
+const data={tasks:[],program:[],budget:[],contacts:[],notes:[],mascot:[],kpi:[],depts:[],maps:[],spots:[]};
+let usr=null,me='',ro=false,names={},nameReq=new Set(),db=null,mode='loading',progDay=null,pv='grid',ttA='온양온천역',mapId=null,placing=false,showLab=true,assets=null,lastDel=null,toastT=null,editing=null;
 
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -451,15 +484,17 @@ const has=(x,q)=>!q||Object.values(x).some(v=>String(v??'').toLowerCase().includ
 
 const F={
   tasks:[{k:'title',l:'할 일',t:'text',req:1,full:1},{k:'cat',l:'분야',t:'sel',o:CATS},{k:'status',l:'상태',t:'sel',o:Object.keys(ST),lab:x=>ST[x]},{k:'owner',l:'담당',t:'text'},{k:'due',l:'마감일',t:'date'},{k:'memo',l:'메모',t:'area'}],
-  program:[{k:'title',l:'프로그램명',t:'text',req:1,full:1},{k:'day',l:'날짜',t:'sel',o:()=>[...pdays(),'all','tbd'],lab:fd},{k:'state',l:'상태',t:'sel',o:PST},{k:'slot',l:'시간대',t:'sel',o:SLOTS,lab:x=>x||'선택 안 함'},{k:'venue',l:'장소',t:'text',list:'venues'},{k:'start',l:'시작',t:'time'},{k:'end',l:'종료',t:'time'},{k:'owner',l:'담당·출연',t:'text'},{k:'memo',l:'메모',t:'area'}],
+  program:[{k:'title',l:'프로그램명',t:'text',req:1,full:1},{k:'day',l:'날짜',t:'sel',o:()=>[...pdays(),'all','tbd'],lab:fd},{k:'area',l:'권역',t:'sel',o:ARS},{k:'state',l:'상태',t:'sel',o:PST},{k:'slot',l:'시간대',t:'sel',o:SLOTS,lab:x=>x||'선택 안 함'},{k:'venue',l:'장소',t:'text',list:'venues'},{k:'start',l:'시작',t:'time'},{k:'end',l:'종료',t:'time'},{k:'owner',l:'담당·출연',t:'text'},{k:'memo',l:'메모',t:'area'}],
   budget:[{k:'item',l:'세부 내역',t:'text',req:1,full:1},{k:'cat',l:'구분',t:'sel',o:BCATS},{k:'vendor',l:'업체·지급처',t:'text'},{k:'plan',l:'예산(원)',t:'num'},{k:'spent',l:'집행액(원)',t:'num'},{k:'memo',l:'메모',t:'area'}],
   contacts:[{k:'name',l:'이름',t:'text',req:1},{k:'role',l:'직책·역할',t:'text'},{k:'org',l:'소속',t:'text',full:1},{k:'phone',l:'전화',t:'tel'},{k:'email',l:'이메일',t:'email'},{k:'memo',l:'메모',t:'area'}],
   mascot:[{k:'title',l:'활용 항목',t:'text',req:1,full:1},{k:'kind',l:'구분',t:'sel',o:MK},{k:'pose',l:'사용 포즈',t:'sel',o:POSES.map(p=>p.k),lab:k=>PN[k]||k},{k:'date',l:'일정',t:'date'},{k:'state',l:'상태',t:'sel',o:MST},{k:'qty',l:'수량·규격',t:'text'},{k:'cost',l:'예산(원)',t:'num'},{k:'owner',l:'담당·업체',t:'text'},{k:'memo',l:'메모',t:'area'}],
   kpi:[{k:'name',l:'지표',t:'text',req:1,full:1},{k:'unit',l:'단위',t:'text'},{k:'dir',l:'방향',t:'sel',o:['up','down'],lab:x=>x==='down'?'낮을수록 좋음':'높을수록 좋음'},{k:'base',l:'2026 실적',t:'dec'},{k:'target',l:'2027 목표',t:'dec'},{k:'actual',l:'2027 실적',t:'dec'},{k:'order',l:'정렬 순서',t:'num'},{k:'memo',l:'메모·출처',t:'area'}],
   depts:[{k:'dept',l:'부서',t:'text',req:1},{k:'grp',l:'구분',t:'sel',o:['프로그램 진행','시설·운영 지원']},{k:'work',l:'주요 업무',t:'text',req:1,full:1},{k:'linked',l:'연계행사',t:'text'},{k:'budget',l:'예산(원)',t:'num'},{k:'owner',l:'담당자',t:'text'},{k:'phone',l:'연락처',t:'tel'},{k:'state',l:'협의 상태',t:'sel',o:DST},{k:'memo',l:'메모',t:'area'}],
+  maps:[{k:'name',l:'배치도 이름',t:'text',req:1,full:1},{k:'area',l:'권역',t:'sel',o:ARS},{k:'order',l:'정렬 순서',t:'num'}],
+  spots:[{k:'name',l:'스팟 이름',t:'text',req:1},{k:'no',l:'번호',t:'num'},{k:'color',l:'색',t:'sel',o:Object.keys(PCOL)},{k:'progs',l:'프로그램명 (한 줄에 하나)',t:'progs'},{k:'memo',l:'메모',t:'area'},{k:'map',t:'hidden'},{k:'x',t:'hidden'},{k:'y',t:'hidden'}],
   notes:[{k:'title',l:'제목',t:'text',req:1},{k:'date',l:'날짜',t:'date'},{k:'body',l:'내용',t:'area'}]
 };
-const NAME={tasks:'할 일',program:'프로그램',budget:'예산 항목',contacts:'연락처',notes:'메모',mascot:'활용 계획',kpi:'목표',depts:'부서 업무'};
+const NAME={tasks:'할 일',program:'프로그램',budget:'예산 항목',contacts:'연락처',notes:'메모',mascot:'활용 계획',kpi:'목표',depts:'부서 업무',maps:'배치도',spots:'스팟'};
 
 const TPL=[[-135,'총괄','기본계획(안) 수립 및 결재'],[-125,'총괄','추진위원회·자문회의 개최'],[-115,'예산·계약','세부 예산 편성 및 집행계획 수립'],[-105,'예산·계약','운영 대행 제안요청서(RFP) 작성'],[-95,'예산·계약','운영 대행사 입찰 공고'],[-90,'프로그램','주제·콘셉트 및 프로그램 구성안 확정'],[-80,'예산·계약','제안서 평가 및 계약 체결'],[-75,'프로그램','축하공연 출연진 섭외'],[-65,'프로그램','거리 행렬(퍼레이드) 참가단체 섭외'],[-60,'프로그램','체험·전시 부스 운영자 모집 공고'],[-60,'시설·부스','행사장 배치도(안) 작성'],[-60,'홍보','포스터·리플릿 등 홍보물 디자인 확정'],[-45,'홍보','보도자료 1차 배포'],[-45,'운영인력','자원봉사자 모집'],[-40,'안전','교통·주차 대책 협의 (경찰서·시청)'],[-35,'안전','안전관리계획 수립·제출 (제출 기한 확인)'],[-30,'안전','의료·소방 지원 요청'],[-30,'의전','내빈 명단 정리 및 초청장 발송'],[-30,'홍보','SNS·온라인 집중 홍보 시작'],[-20,'홍보','현수막·가로등 배너 게첨'],[-20,'안전','행사 배상책임보험 가입'],[-14,'프로그램','프로그램별 큐시트 확정'],[-10,'운영인력','자원봉사자·운영요원 사전 교육'],[-7,'의전','개막식 의전 시나리오 확정'],[-3,'시설·부스','무대·음향·조명 설치'],[-2,'시설·부스','부스·편의시설 설치'],[-1,'프로그램','개막식 리허설'],[-1,'안전','현장 합동 안전점검'],[0,'총괄','종합상황실 운영 개시'],['end1','시설·부스','행사장 철거 및 원상복구'],['end10','총괄','관람객 만족도 조사 결과 정리'],['end30','예산·계약','정산 및 결과보고서 작성']];
 
@@ -501,6 +536,7 @@ async function init(){
   try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
   if(!db){clearTimeout(to);mode='local';loadLocal();note('공유 저장소에 연결하지 못했어요. Claude에 로그인했는지 확인해 주세요. 지금 입력하는 내용은 이 브라우저에만 저장돼요.');render();return}
   initUser();
+  try{assets=await window.claude.use('assets')}catch(e){assets=null}
   mode='db';
   const ok=new Set();
   const fail=e=>{clearTimeout(to);note('데이터를 불러오지 못했어요 ('+(e?.code||'오류')+'). 잠시 후 페이지를 다시 열어 주세요.')};
@@ -619,43 +655,84 @@ function renderTasks(){
 
 
 const AREAS=[{n:'온양온천역',c:'a0',m:/온양온천|전통시장|주무대|역 /},{n:'곡교천',c:'a1',m:/곡교천|여해나루/},{n:'현충사',c:'a2',m:/현충사/}];
-const ZONES=[
- ['주무대','#e5f5ec','개·폐막식, 군악대·프린지 공연, 일대기 행렬, 국제민족무용축제, 학익진 댄스대첩 등',/주무대/],
- ['체험부스 / 기업홍보존','#fbe3d3','상점런 미션런, 체험프로그램, 아산 테크니움 428(기업홍보관)',/테크니움|미션런/],
- ['A 푸드트럭','#fbe3d3','시민로 쪽 푸드트럭 존 · 옆에 화장실',/푸드트럭/],
- ['B 취식존','#e5f5ec','문화의거리 중앙 취식 공간',/취식/],
- ['C 푸드텐트(조리) / 병영체험존','#fbe3d3','충효의 밥상 · 떡 페스티벌, 병영체험 · 동쪽 끝 화장실',/밥상|병영/],
- ['관광홍보관 · 대기실','#fde7b0','역 하부 — 관광홍보관, 출연진 대기실',/관광홍보관/],
- ['농특산물 판매','#dde5f3','역 하부 — 농특산물 판매, 푸드존',/농특산물/],
- ['팝업마이크','#fdf1c4','팝업마이크 버스킹',/버스킹|팝업마이크/],
- ['이벤트광장 (상시 운영)','#dde5f3','온양온천시장 고객지원센터 앞 — 팝업이벤트',/팝업이벤트/]];
 function areaOf(v){v=v||'';const i=AREAS.findIndex(a=>a.m.test(v));return i<0?9:i}
+const arOf=x=>x.area||(AREAS[areaOf(x.venue)]||{n:'기타'}).n;
 function venShort(v){return String(v||'장소 미정').replace(/^(곡교천|현충사)\s*/,'').replace(/^온양온천역\s*/,'역 ').replace(/^온양온천\s*/,'').replace(/[()]/g,'').trim()||'일원'}
-function ti(x){const t=x.start?x.start+(x.end?'~'+x.end:''):'';return `<button type="button" class="ti" data-act="tedit" data-id="${esc(x.id)}" title="${esc(x.state||'미정')}${x.memo?' · '+esc(x.memo):''}">${t?`<i>${esc(t)}</i>`:''}<span class="dot s-${esc(x.state||'미정')}"></span><b>${esc(x.title)}</b></button>`}
+function ti(x,v){const t=x.start?x.start+(x.end?'~'+x.end:''):'';return `<button type="button" class="ti" data-act="tedit" data-id="${esc(x.id)}" title="${esc(x.state||'미정')}${x.memo?' · '+esc(x.memo):''}">${t?`<i>${esc(t)}</i>`:''}<span class="dot s-${esc(x.state||'미정')}"></span><b>${esc(x.title)}</b>${v&&x.venue?`<small>${esc(venShort(x.venue))}</small>`:''}</button>`}
+const plus=(pre,l)=>`<button type="button" class="plus" data-act="tadd" data-pre="${esc(JSON.stringify(pre))}" aria-label="${esc(l)}">＋</button>`;
 function renderGrid(){
+  const fest=days(),P=data.program;
+  $('#tt-area').innerHTML=[...ARS.slice(0,3),'전체'].map(a=>{const n=a==='전체'?P.length:P.filter(x=>arOf(x)===a).length;return `<button type="button" data-act="tta" data-a="${a}" aria-pressed="${a===ttA}">${a==='전체'?'전체 (장소별)':esc(a)}<small>${n}개 프로그램</small></button>`}).join('');
+  $('#tt-hint').textContent=ro?'칸을 누르면 프로그램 정보가 보여요.':ttA==='전체'?'칸을 누르면 바로 고칠 수 있어요. 노란 칸은 매일 운영이에요.':'프로그램을 누르면 고치고, 빈 칸의 ＋를 누르면 그 날짜·시간에 바로 추가돼요. 노란 줄은 매일 운영이에요.';
+  if(ttA==='전체')return renderVenueGrid();
+  const A=ttA,a=P.filter(x=>arOf(x)===A),sk=x=>(x.start||'99')+x.title;
+  const pre=a.filter(x=>x.day!=='all'&&!fest.includes(x.day));
+  const hs=a.filter(x=>x.start&&x.day!=='tbd').map(x=>+x.start.slice(0,2));
+  const h0=Math.min(9,...hs),h1=Math.max(21,...hs);
+  let h=`<colgroup><col style="width:76px">${fest.map(()=>'<col>').join('')}</colgroup><thead><tr><th>시간</th>${fest.map(d=>`<th>${esc(fd(d))}</th>`).join('')}</tr></thead><tbody>`;
+  h+=`<tr><th class="hr pre">사전행사</th><td colspan="${fest.length}" class="pre"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px">${pre.sort((x,y)=>(x.day+sk(x)).localeCompare(y.day+sk(y))).map(x=>{const y={...x};if(x.day!=='tbd')y.start=fd(x.day)+(x.start?' '+x.start:''),y.end='';return ti(y,1)}).join('')}${plus({area:A,day:cfg.preStart||fest[0]},'사전행사 추가')}</div></td></tr>`;
+  h+=`<tr><th class="hr every">매일 운영</th><td colspan="${fest.length}" class="every"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px">${a.filter(x=>x.day==='all').sort((x,y)=>sk(x).localeCompare(sk(y))).map(x=>ti(x,1)).join('')}${plus({area:A,day:'all'},'매일 운영 프로그램 추가')}</div></td></tr>`;
+  for(let H=h0;H<=h1;H++){const hh=pad(H);
+    h+=`<tr><th class="hr">${hh}:00</th>${fest.map(d=>{const c=a.filter(x=>x.day===d&&x.start&&+x.start.slice(0,2)===H).sort((x,y)=>sk(x).localeCompare(sk(y)));return `<td class="slot${c.length?'':' empty-c'}">${c.map(x=>ti(x,1)).join('')}${plus({area:A,day:d,start:hh+':00'},fd(d)+' '+hh+'시 프로그램 추가')}</td>`}).join('')}</tr>`}
+  h+=`<tr><th class="hr">시간 미정</th>${fest.map(d=>{const c=a.filter(x=>x.day===d&&!x.start);return `<td class="slot${c.length?'':' empty-c'}">${c.map(x=>ti(x,1)).join('')}${plus({area:A,day:d},fd(d)+' 시간 미정 프로그램 추가')}</td>`}).join('')}</tr>`;
+  $('#tt').innerHTML=h+'</tbody>';
+}
+function renderVenueGrid(){
   const fest=days(),P=data.program,sk=x=>(x.start||'99')+x.title;
   const pre=P.filter(x=>x.day&&x.day!=='all'&&!fest.includes(x.day)).sort((a,b)=>(a.day==='tbd'?'0':a.day).localeCompare(b.day==='tbd'?'0':b.day));
   let h=`<colgroup><col style="width:36px"><col style="width:96px">${fest.map(()=>'<col>').join('')}</colgroup><thead><tr><th colspan="2">구분</th>${fest.map(d=>`<th>${esc(fd(d))}</th>`).join('')}</tr></thead><tbody>`;
   if(pre.length)h+=`<tr><th colspan="2" class="ven pre">사전행사</th><td colspan="${fest.length}" class="pre"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:2px">${pre.map(x=>{const y={...x};if(x.day!=='tbd')y.start=fd(x.day)+(x.start?' '+x.start:''),y.end='';return ti(y)}).join('')}</div></td></tr>`;
-  const ven={};P.filter(x=>x.day==='all'||fest.includes(x.day)).forEach(x=>{const k=x.venue||'장소 미정';(ven[k]=ven[k]||[]).push(x)});
-  [0,1,2,9].forEach(ai=>{
-    const vs=Object.keys(ven).filter(v=>areaOf(v)===ai).sort((a,b)=>/주무대/.test(a)-/주무대/.test(b)||a.localeCompare(b));
+  const ven={};P.filter(x=>x.day==='all'||fest.includes(x.day)).forEach(x=>{const k=arOf(x)+'|'+(x.venue||'장소 미정');(ven[k]=ven[k]||[]).push(x)});
+  ARS.forEach((an,ai)=>{
+    const vs=Object.keys(ven).filter(v=>v.split('|')[0]===an).sort((a,b)=>/주무대/.test(a)-/주무대/.test(b)||a.localeCompare(b));
     if(!vs.length)return;
     const rows=[];vs.forEach(v=>{const all=ven[v].filter(x=>x.day==='all').sort((a,b)=>sk(a).localeCompare(sk(b))),dd=ven[v].filter(x=>x.day!=='all');
-      all.forEach((x,i)=>rows.push({v,n:0,html:`<td colspan="${fest.length}" class="every">${ti(x)}</td>`}));
-      if(dd.length)rows.push({v,html:fest.map(d=>{const a=dd.filter(x=>x.day===d).sort((a,b)=>sk(a).localeCompare(sk(b)));return a.length?`<td>${a.map(ti).join('')}</td>`:'<td class="empty-c"></td>'}).join('')})});
-    const A=AREAS[ai]||{n:'기타',c:'a9'};
-    rows.forEach((r,i)=>{const first=i===0,vfirst=i===0||rows[i-1].v!==r.v,span=rows.filter(q=>q.v===r.v).length;
-      h+=`<tr>${first?`<th rowspan="${rows.length}" class="area ${A.c}">${esc(A.n)}</th>`:''}${vfirst?`<th rowspan="${span}" class="ven">${esc(venShort(r.v))}</th>`:''}${r.html}</tr>`});
+      all.forEach(x=>rows.push({v,html:`<td colspan="${fest.length}" class="every">${ti(x)}</td>`}));
+      if(dd.length)rows.push({v,html:fest.map(d=>{const a=dd.filter(x=>x.day===d).sort((a,b)=>sk(a).localeCompare(sk(b)));return a.length?`<td>${a.map(x=>ti(x)).join('')}</td>`:'<td class="empty-c"></td>'}).join('')})});
+    const cl=['a0','a1','a2','a9'][ai];
+    rows.forEach((r,i)=>{const vfirst=i===0||rows[i-1].v!==r.v,span=rows.filter(q=>q.v===r.v).length;
+      h+=`<tr>${i===0?`<th rowspan="${rows.length}" class="area ${cl}">${esc(an)}</th>`:''}${vfirst?`<th rowspan="${span}" class="ven">${esc(venShort(r.v.split('|')[1]))}</th>`:''}${r.html}</tr>`});
   });
   $('#tt').innerHTML=h+'</tbody>';
 }
-function renderZones(){
-  $('#zones').innerHTML=ZONES.map(([n,c,d,re])=>{const a=data.program.filter(x=>re.test(x.title+' '+(x.venue||'')));return `<div class="zone"><h4><span style="background:${c}"></span>${esc(n)}</h4><p>${esc(d)}</p>${a.length?`<ul>${a.slice(0,6).map(x=>`<li>${esc(x.day==='all'?'매일':fd(x.day))}${x.start?' '+esc(x.start):''} · ${esc(x.title)}</li>`).join('')}${a.length>6?`<li>외 ${a.length-6}건</li>`:''}</ul>`:''}</div>`}).join('');
+const DEFMAP={id:'m-onyang',name:'온양온천역 일원',area:'온양온천역',src:'mascot/map.webp',order:1,virtual:1};
+const mapList=()=>{const m=[...data.maps].sort((a,b)=>(+a.order||0)-(+b.order||0)||String(a.name).localeCompare(b.name));return m.some(x=>x.id==='m-onyang')?m:[DEFMAP,...m]};
+const mapSrc=m=>m.url||(m.img?'/_blob/'+m.img:m.src||'mascot/map.webp');
+const spotsOf=id=>data.spots.filter(x=>x.map===id).sort((a,b)=>(+a.no||999)-(+b.no||999)||String(a.name).localeCompare(b.name));
+const progLines=x=>String(x.progs||'').split('\n').map(t=>t.trim()).filter(Boolean);
+function renderMap(){
+  const ms=mapList();if(!ms.some(m=>m.id===mapId))mapId=ms[0].id;const m=ms.find(x=>x.id===mapId);
+  $('#map-tabs').innerHTML=ms.map(x=>`<button type="button" data-act="mapsel" data-id="${esc(x.id)}" aria-pressed="${x.id===mapId}">${esc(x.name)}<small>${esc(x.area||'')} · 스팟 ${spotsOf(x.id).length}곳</small></button>`).join('');
+  const img=$('#map-img'),src=mapSrc(m);if(img.getAttribute('src')!==src)img.src=src;img.alt=(m.name||'')+' 행사장 배치도';
+  $('#map-add').hidden=$('#map-edit').hidden=!assets;
+  $('#map-lab').textContent=showLab?'프로그램명 숨기기':'프로그램명 보이기';$('#mapin').classList.toggle('nolab',!showLab);
+  $('#spot-add').textContent=placing?'추가 취소':'스팟 추가';$('#mapin').classList.toggle('placing',placing);
+  $('#map-hint').textContent=placing?'배치도에서 스팟을 놓을 위치를 누르세요.':ro?'스팟을 누르면 자세한 내용이 아래에 보여요.':'스팟을 누르면 이름과 프로그램을 고칠 수 있어요. 끌어서 옮길 수도 있어요.';
+  const sp=spotsOf(mapId);
+  $('#spots').innerHTML=sp.map((x,i)=>{const c=PCOL[x.color]||PCOL['분홍'],pl=progLines(x);return `<div class="spot" data-id="${esc(x.id)}" style="left:${+x.x||0}%;top:${+x.y||0}%;--pc:${c}"><button type="button" class="pin" aria-label="${esc(x.name)}">${esc(x.no||i+1)}</button><div class="lab"><b>${esc(x.name)}</b>${pl.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}${pl.length>3?`<span>외 ${pl.length-3}개</span>`:''}</div></div>`}).join('');
+  $('#zones').innerHTML=sp.length?sp.map((x,i)=>{const c=PCOL[x.color]||PCOL['분홍'],pl=progLines(x);return `<button type="button" class="zone" data-act="spotedit" data-id="${esc(x.id)}" id="z-${esc(x.id)}"><h4><span class="n" style="background:${c}">${esc(x.no||i+1)}</span>${esc(x.name)}</h4>${pl.length?`<ul>${pl.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="muted">프로그램을 아직 안 적었어요.</p>'}${x.memo?`<p style="margin-top:6px">${esc(x.memo)}</p>`:''}</button>`}).join(''):`<div class="empty" style="grid-column:1/-1">아직 스팟이 없어요.${ro?'':' ‘스팟 추가’를 누르고 배치도에서 위치를 찍어 보세요.'}</div>`;
 }
+let dragS=null;
+$('#mapin').addEventListener('pointerdown',e=>{
+  const sp=e.target.closest('.spot');
+  if(placing&&!sp){const r=$('#mapin').getBoundingClientRect();const x=Math.round((e.clientX-r.left)/r.width*1000)/10,y=Math.round((e.clientY-r.top)/r.height*1000)/10;placing=false;renderMap();openForm('spots',null,{map:mapId,x,y,no:spotsOf(mapId).length+1});return}
+  if(!sp)return;e.preventDefault();
+  dragS={el:sp,id:sp.dataset.id,x0:e.clientX,y0:e.clientY,moved:false};
+  if(!ro)sp.setPointerCapture(e.pointerId);
+});
+$('#mapin').addEventListener('pointermove',e=>{
+  if(!dragS||ro)return;if(Math.abs(e.clientX-dragS.x0)+Math.abs(e.clientY-dragS.y0)>5)dragS.moved=true;if(!dragS.moved)return;
+  const r=$('#mapin').getBoundingClientRect();dragS.el.classList.add('drag');
+  dragS.nx=Math.max(0,Math.min(100,Math.round((e.clientX-r.left)/r.width*1000)/10));dragS.ny=Math.max(0,Math.min(100,Math.round((e.clientY-r.top)/r.height*1000)/10));
+  dragS.el.style.left=dragS.nx+'%';dragS.el.style.top=dragS.ny+'%';
+});
+const endDrag=e=>{if(!dragS)return;const d=dragS;dragS=null;d.el.classList.remove('drag');const it=data.spots.find(x=>x.id===d.id);if(!it)return;
+  if(d.moved&&!ro&&d.nx!=null){save('spots',{...it,x:d.nx,y:d.ny},true)}
+  else if(!d.moved){if(ro){const z=document.getElementById('z-'+d.id);z?.scrollIntoView({behavior:'smooth',block:'center'});z?.animate([{outline:'3px solid '+(PCOL[it.color]||'#d52f86')},{outline:'3px solid transparent'}],{duration:1600})}else openForm('spots',d.id)}};
+$('#mapin').addEventListener('pointerup',endDrag);$('#mapin').addEventListener('pointercancel',()=>{dragS=null;renderMap()});
 function renderProgram(){
   document.querySelectorAll('#pv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===pv));['grid','list','map'].forEach(v=>$('#pv-'+v).hidden=v!==pv);
-  if(pv==='grid')renderGrid();if(pv==='map')renderZones();
+  if(pv==='grid')renderGrid();if(pv==='map')renderMap();
   const fest=days(),pre=[...new Set(data.program.map(x=>x.day).filter(d=>d&&d!=='all'&&d!=='tbd'&&!fest.includes(d)))].sort();
   const ds=[...pre.filter(d=>d<cfg.start),...fest,...pre.filter(d=>d>cfg.end),'all','tbd'];if(!ds.includes(progDay))progDay=fest[0];
   const sk=x=>x.start||['99','09:00','12:00','17:00','20:00','05:00'][SLOTS.indexOf(x.slot)]||'99';
@@ -749,16 +826,19 @@ addEventListener('hashchange',()=>{route();const n=$('nav.tabs');if(n.getBoundin
 const dlg=$('#dlg'),frm=$('#frm');
 function openForm(c,id,pre){
   const it=id?data[c].find(x=>x.id===id):null;
-  const v=it?{...it}:c==='program'?{day:progDay,state:'미정'}:c==='notes'?{date:today()}:c==='tasks'?{status:'todo',cat:$('#f-cat').value||CATS[0]}:c==='depts'?{grp:'프로그램 진행',state:'협의 전'}:c==='kpi'?{dir:'up',order:data.kpi.length+1}:c==='mascot'?{state:'아이디어',kind:$('#f-mk').value||MK[0],pose:'wave',...(pre||{})}:{};
+  const v=it?{...it}:c==='program'?{day:progDay,state:'미정',...(pre||{})}:c==='spots'?{color:'분홍',...(pre||{})}:c==='maps'?{area:ARS.includes(ttA)?ttA:'온양온천역',order:mapList().length+1}:c==='notes'?{date:today()}:c==='tasks'?{status:'todo',cat:$('#f-cat').value||CATS[0]}:c==='depts'?{grp:'프로그램 진행',state:'협의 전'}:c==='kpi'?{dir:'up',order:data.kpi.length+1}:c==='mascot'?{state:'아이디어',kind:$('#f-mk').value||MK[0],pose:'wave',...(pre||{})}:{};
+  if(c==='program'&&!v.area)v.area=arOf(v);
   editing={c,id:it?.id||null};
   const wn=it?.ts?(who(it.by)?who(it.by)+' · ':'')+ft(it.ts):'';
   frm.innerHTML=`<h3>${NAME[c]} ${it?'수정':'추가'}</h3>`+(wn?`<div class="who">마지막 수정 ${esc(wn)}</div>`:'')+F[c].map(f=>{
     const val=v[f.k]??'',fid='f-'+c+'-'+f.k;let inp;
+    if(f.t==='hidden')return `<input type="hidden" name="${f.k}" value="${esc(val)}">`;
+    if(f.t==='progs'){const ps=[...new Set(data.program.map(x=>x.title))].sort();return `<label class="full" for="${fid}">${f.l}<textarea id="${fid}" name="${f.k}" rows="4" placeholder="예) 개막식&#10;해군본부 군악대 공연">${esc(val)}</textarea></label><label class="full">프로그램 목록에서 넣기<select data-pick="${fid}"><option value="">— 골라서 위 칸에 추가 —</option>${ps.map(t=>`<option>${esc(t)}</option>`).join('')}</select></label>`}
     if(f.t==='sel'){const o=typeof f.o==='function'?f.o():f.o;if(val&&!o.includes(val))o.unshift(val);inp=`<select id="${fid}" name="${f.k}">${o.map(x=>`<option value="${esc(x)}"${x===val?' selected':''}>${esc(f.lab?f.lab(x):x)}</option>`).join('')}</select>`}
     else if(f.t==='area')inp=`<textarea id="${fid}" name="${f.k}" rows="4">${esc(val)}</textarea>`;
     else inp=`<input id="${fid}" name="${f.k}" type="${f.t==='num'||f.t==='dec'?'number':f.t}"${f.t==='num'?' inputmode="numeric" min="0" step="1"':''}${f.t==='dec'?' inputmode="decimal" step="any"':''}${f.list?' list="'+f.list+'"':''} value="${esc(val)}"${f.req?' required':''}>`;
     return `<label class="${f.full||f.t==='area'?'full':''}" for="${fid}">${f.l}${inp}</label>`;
-  }).join('')+`<div class="acts">${it?'<button type="button" class="btn ghost" data-act="del">삭제</button>':'<span></span>'}<div><button type="button" class="btn ghost" data-act="close">취소</button><button class="btn" value="ok">저장</button></div></div>`;
+  }).join('')+(c==='maps'?`<label class="full" for="f-mapfile">배치도 그림${it?' (바꿀 때만 고르세요)':''}<input id="f-mapfile" type="file" accept="image/*"${it?'':' required'}></label>`:'')+`<div class="acts">${it?'<button type="button" class="btn ghost" data-act="del">삭제</button>':'<span></span>'}<div><button type="button" class="btn ghost" data-act="close">취소</button><button class="btn" value="ok">저장</button></div></div>`;
   dlg.showModal();
   frm.querySelector('input,select,textarea')?.focus();
 }
@@ -767,8 +847,12 @@ frm.addEventListener('submit',e=>{
   const{c,id}=editing,fd2=new FormData(frm),old=id?data[c].find(x=>x.id===id):{};
   const it={...old,id:id||uid()};
   F[c].forEach(f=>{let v=fd2.get(f.k)??'';if(f.t==='num')v=Math.max(0,Math.round(Number(String(v).replace(/,/g,''))||0));else if(f.t==='dec'){v=String(v).trim();v=v===''||isNaN(+v)?'':+v}else v=String(v).trim();it[f.k]=v});
+  if(c==='maps'){const f=$('#f-mapfile')?.files?.[0];if(f){if(!assets){toast('그림을 올릴 권한이 없어요');return}
+    const btn=frm.querySelector('[value=ok]');btn.disabled=true;btn.textContent='올리는 중…';
+    assets.upload(f).then(r=>{it.img=r.id;it.url=r.url;dlg.close();editing=null;mapId=it.id;save(c,it)}).catch(er=>{btn.disabled=false;btn.textContent='저장';toast(er?.code==='unsupported_type'?String(er.message||'올릴 수 없는 파일이에요'):'그림을 올리지 못했어요')});return}}
   dlg.close();editing=null;save(c,it);
 });
+frm.addEventListener('change',e=>{const t=e.target.closest('[data-pick]');if(!t||!t.value)return;const ta=document.getElementById(t.dataset.pick);ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+'\n':'')+t.value;t.value=''});
 dlg.addEventListener('close',()=>{editing=null});
 
 /* ---------- toast ---------- */
@@ -840,6 +924,14 @@ document.addEventListener('click',e=>{
   else if(a==='toggle'){const x=data.tasks.find(t=>t.id===b.dataset.id);if(x)save('tasks',{...x,status:x.status==='done'?'todo':'done'},true)}
   else if(a==='day'){progDay=b.dataset.d;renderProgram()}
   else if(a==='tedit'){if(!ro)openForm('program',b.dataset.id)}
+  else if(a==='tadd'){if(!ro)openForm('program',null,JSON.parse(b.dataset.pre||'{}'))}
+  else if(a==='tta'){ttA=b.dataset.a;renderProgram()}
+  else if(a==='mapsel'){mapId=b.dataset.id;placing=false;renderProgram()}
+  else if(a==='maplab'){showLab=!showLab;renderMap()}
+  else if(a==='spotadd'){placing=!placing;renderMap()}
+  else if(a==='spotedit'){if(!ro)openForm('spots',b.dataset.id);else{const s2=document.querySelector('.spot[data-id="'+CSS.escape(b.dataset.id)+'"]');s2?.scrollIntoView({behavior:'smooth',block:'center',inline:'center'})}}
+  else if(a==='mapadd'){openForm('maps')}
+  else if(a==='mapedit'){const m=mapList().find(x=>x.id===mapId);if(!m.virtual)openForm('maps',m.id);else{openForm('maps');frm.querySelector('[name=name]').value=m.name;editing={c:'maps',id:'m-onyang'}}}
   else if(a==='pv'){pv=b.dataset.v;renderProgram()}
   else if(a==='copy')copy(b.dataset.k);
   else if(a==='restore')restore();
